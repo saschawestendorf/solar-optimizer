@@ -1,0 +1,13 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: solar
+      POSTGRES_PASSWORD: solar
+      POSTGRES_DB: solar
+    ports:
+      - "5544:5432"
+    volumes:
+      - solar-db:/var/lib/postgresql/data
+volumes:
+  solar-db:
