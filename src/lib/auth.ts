@@ -13,7 +13,7 @@ export interface User {
   plan: "free" | "pro";
 }
 
-/** Grenzen je Tarif. Die Bezahlung ist noch nicht angebunden; plan wird in der Datenbank gesetzt. */
+/** Grenzen je Tarif. plan setzt der Stripe-Webhook (Abo oder Einmalzahlung). */
 export const PLAN_LIMITS = { free: { scenarios: 2 }, pro: { scenarios: 200 } } as const;
 
 export async function hashPassword(password: string): Promise<string> {
