@@ -140,8 +140,14 @@ export interface Scenario {
     panel: number;
     /** Unterkonstruktion und Befestigungsmaterial je Modul in €. */
     mountingMaterial: number;
-    /** Montagearbeit je Modul in €. */
-    mountingLabor: number;
+    /** Stundensatz für Montage- und Elektroarbeiten in €. */
+    laborRate: number;
+    /** Arbeitszeit je Modul inklusive Unterkonstruktion in Stunden. */
+    laborHoursPerPanel: number;
+    /** Arbeitszeit für Montage und Anschluss des Wechselrichters in Stunden. */
+    laborHoursInverter: number;
+    /** Arbeitszeit für Montage und Anschluss des Speichers in Stunden. */
+    laborHoursBattery: number;
     pvFixed: number;
     inverterFixed: number;
     inverterPerKw: number;
@@ -175,6 +181,13 @@ export interface Scenario {
     loanShare: number;
     loanRate: number;
     loanYears: number;
+  };
+  /** Im Komponentenkatalog gewählte Geräte (IDs), null = eigene Werte. */
+  catalog: {
+    module: string | null;
+    inverter: string | null;
+    battery: string | null;
+    wind: string | null;
   };
   optimizer: {
     objective: Objective;

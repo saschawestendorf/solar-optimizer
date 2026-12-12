@@ -330,14 +330,7 @@ export function economics(s: Scenario, sizes: Sizes, first: Flows, last: Flows):
   const c = s.costs;
   const horizon = Math.max(1, Math.round(s.life.horizon));
   const kw = inverterKw(s, sizes.panels);
-  const capex = {
-    pv: sizes.panels > 0 ? sizes.panels * (c.panel + c.mountingMaterial + c.mountingLabor) + c.pvFixed : 0,
-    inverter: sizes.panels > 0 ? c.inverterFixed + kw * c.inverterPerKw : 0,
-    battery: sizes.batteryKwh > 0 ? c.batteryFixed + sizes.batteryKwh * c.batteryPerKwh : 0,
-    wind: sizes.windCount > 0 ? c.windFixed + sizes.windCount * c.windPerUnit : 0,
-    total: 0,
-  };
-  capex.total = capex.pv + capex.inverter + capex.battery + capex.wind;
+  const capex = capexOf(s, sizes);
 
   const components: Component[] = [
     { cost: capex.pv, life: s.life.pv, opexPct: c.opexPv },
@@ -458,6 +451,39 @@ export function evaluate(p: Prepared, s: Scenario, requested: Sizes, detail = fa
   const first = simulate(p, s, pvFirst, sizes.windCount, sizes.batteryKwh, detail);
   const last = simulate(p, s, pvLast, sizes.windCount, sizes.batteryKwh, false);
   return { sizes, first, last, econ: economics(s, sizes, first, last) };
+}
+
+/** Anschaffungskosten je Teil: Geräte, Material und Arbeit (Stunden × Stundensatz). */
+export function capexBreakdown(s: Scenario, sizes: Sizes) {
+  const c = s.costs;
+  const kw = inverterKw(s, sizes.panels);
+  const pv = sizes.panels > 0;
+  const bat = sizes.batteryKwh > 0;
+  return {
+    modules: pv ? sizes.panels * c.panel : 0,
+    mountingMaterial: pv ? sizes.panels * c.mountingMaterial : 0,
+    laborPanels: pv ? sizes.panels * c.laborHoursPerPanel * c.laborRate : 0,
+    pvFixed: pv ? c.pvFixed : 0,
+    inverter: pv ? c.inverterFixed + kw * c.inverterPerKw : 0,
+    laborInverter: pv ? c.laborHoursInverter * c.laborRate : 0,
+    battery: bat ? c.batteryFixed + sizes.batteryKwh * c.batteryPerKwh : 0,
+    laborBattery: bat ? c.laborHoursBattery * c.laborRate : 0,
+    wind: sizes.windCount > 0 ? c.windFixed + sizes.windCount * c.windPerUnit : 0,
+    laborHours: (pv ? sizes.panels * c.laborHoursPerPanel + c.laborHoursInverter : 0) + (bat ? c.laborHoursBattery : 0),
+  };
+}
+
+export function capexOf(s: Scenario, sizes: Sizes) {
+  const b = capexBreakdown(s, sizes);
+  const capex = {
+    pv: b.modules + b.mountingMaterial + b.laborPanels + b.pvFixed,
+    inverter: b.inverter + b.laborInverter,
+    battery: b.battery + b.laborBattery,
+    wind: b.wind,
+    total: 0,
+  };
+  capex.total = capex.pv + capex.inverter + capex.battery + capex.wind;
+  return capex;
 }
 
 export function sizesOf(s: Scenario): Sizes {

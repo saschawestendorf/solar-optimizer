@@ -3,9 +3,10 @@
 import { useMemo, useState } from "react";
 import { sum } from "@/lib/sim/curves";
 import { APPLIANCE_TEMPLATES, applianceFromTemplate, newId, SITE_PRESETS, WIND_CURVE_MICRO, WIND_CURVE_SMALL } from "@/lib/sim/defaults";
-import type { Prepared } from "@/lib/sim/engine";
+import { capexBreakdown, sizesOf, type Prepared } from "@/lib/sim/engine";
 import type { Scenario, Weather } from "@/lib/sim/types";
 import { StackedBars } from "./Charts";
+import { ComponentPicker } from "./ComponentPicker";
 import { BarCurve, XYCurve } from "./CurveEditors";
 import { Button, Card, fmt, Grid, NumberField, Select, Stat, TextField, Toggle } from "./ui";
 
@@ -341,6 +342,7 @@ export function SystemTab({ s, set, prepared }: TabProps & { prepared: Prepared 
   };
   return (
     <div className="space-y-4">
+      <ComponentPicker s={s} set={set} />
       <Card title="Photovoltaik" hint="Module werden auf die Dachfläche mit dem höchsten Ertrag zuerst verteilt.">
         <Grid>
           <NumberField label="Anzahl Module" value={s.pv.panels} min={0} unit="Stück" onChange={(v) => set((d) => void (d.pv.panels = Math.round(v)))} />
@@ -498,14 +500,22 @@ export function MoneyTab({ s, set }: TabProps) {
         <Grid>
           <NumberField label="Modulpreis" value={s.costs.panel} min={0} step={5} unit="€/Stück" hint="ohne Montage" onChange={(v) => set((d) => void (d.costs.panel = v))} />
           <NumberField label="Montage Material" value={s.costs.mountingMaterial} min={0} step={5} unit="€/Modul" hint="Unterkonstruktion, Haken, Schienen, Klemmen" onChange={(v) => set((d) => void (d.costs.mountingMaterial = v))} />
-          <NumberField label="Montage Arbeit" value={s.costs.mountingLabor} min={0} step={5} unit="€/Modul" hint="Arbeitslohn für Unterkonstruktion und Module" onChange={(v) => set((d) => void (d.costs.mountingLabor = v))} />
           <NumberField label="PV-Fixkosten" value={s.costs.pvFixed} min={0} step={100} unit="€" hint="Gerüst, Elektrik, Anmeldung" onChange={(v) => set((d) => void (d.costs.pvFixed = v))} />
-          <NumberField label="Wechselrichter Grundpreis" value={s.costs.inverterFixed} min={0} step={50} unit="€" onChange={(v) => set((d) => void (d.costs.inverterFixed = v))} />
+          <NumberField label="Wechselrichter Grundpreis" value={s.costs.inverterFixed} min={0} step={50} unit="€" hint="Gerät ohne Arbeit" onChange={(v) => set((d) => void (d.costs.inverterFixed = v))} />
           <NumberField label="Wechselrichter je kW" value={s.costs.inverterPerKw} min={0} step={5} unit="€/kW" onChange={(v) => set((d) => void (d.costs.inverterPerKw = v))} />
-          <NumberField label="Speicher Grundpreis" value={s.costs.batteryFixed} min={0} step={50} unit="€" onChange={(v) => set((d) => void (d.costs.batteryFixed = v))} />
+          <NumberField label="Speicher Grundpreis" value={s.costs.batteryFixed} min={0} step={50} unit="€" hint="Gerät ohne Arbeit" onChange={(v) => set((d) => void (d.costs.batteryFixed = v))} />
           <NumberField label="Speicher je kWh" value={s.costs.batteryPerKwh} min={0} step={10} unit="€/kWh" onChange={(v) => set((d) => void (d.costs.batteryPerKwh = v))} />
           <NumberField label="Windanlage je Stück" value={s.costs.windPerUnit} min={0} step={100} unit="€" onChange={(v) => set((d) => void (d.costs.windPerUnit = v))} />
           <NumberField label="Wind-Fixkosten" value={s.costs.windFixed} min={0} step={100} unit="€" hint="Mast, Fundament, Anschluss" onChange={(v) => set((d) => void (d.costs.windFixed = v))} />
+        </Grid>
+      </Card>
+
+      <Card title="Arbeitszeit" hint={`Montage- und Elektroarbeiten als Stunden mal Stundensatz. Bei der aktuellen Anlage ${fmt(capexBreakdown(s, sizesOf(s)).laborHours, 1)} Stunden, ${fmt(capexBreakdown(s, sizesOf(s)).laborHours * s.costs.laborRate)} €.`}>
+        <Grid>
+          <NumberField label="Stundensatz" value={s.costs.laborRate} min={0} step={5} unit="€/h" onChange={(v) => set((d) => void (d.costs.laborRate = v))} />
+          <NumberField label="Arbeitszeit je Modul" value={s.costs.laborHoursPerPanel} min={0} step={0.05} unit="h/Modul" hint="inklusive Unterkonstruktion" onChange={(v) => set((d) => void (d.costs.laborHoursPerPanel = v))} />
+          <NumberField label="Arbeitszeit Wechselrichter" value={s.costs.laborHoursInverter} min={0} step={0.5} unit="h" hint="Montage, Anschluss, Inbetriebnahme" onChange={(v) => set((d) => void (d.costs.laborHoursInverter = v))} />
+          <NumberField label="Arbeitszeit Speicher" value={s.costs.laborHoursBattery} min={0} step={0.5} unit="h" hint="nur mit Speicher" onChange={(v) => set((d) => void (d.costs.laborHoursBattery = v))} />
         </Grid>
       </Card>
 

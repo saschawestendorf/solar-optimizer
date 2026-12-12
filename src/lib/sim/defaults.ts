@@ -215,13 +215,16 @@ export function defaultScenario(): Scenario {
     },
     prices: { grid: 33, gridEscalation: 2, feedIn: 7.8, feedInYears: 20, feedInAfter: 4 },
     costs: {
-      panel: 85,
+      panel: 87,
       mountingMaterial: 50,
-      mountingLabor: 50,
+      laborRate: 60,
+      laborHoursPerPanel: 0.8,
+      laborHoursInverter: 4,
+      laborHoursBattery: 3,
       pvFixed: 2500,
-      inverterFixed: 600,
+      inverterFixed: 360,
       inverterPerKw: 110,
-      batteryFixed: 800,
+      batteryFixed: 620,
       batteryPerKwh: 280,
       windPerUnit: 3500,
       windFixed: 1500,
@@ -232,6 +235,7 @@ export function defaultScenario(): Scenario {
     },
     life: { horizon: 25, pv: 30, inverter: 15, battery: 15, wind: 20, replacementTrend: -1, residual: true },
     finance: { discountRate: 3, loanShare: 0, loanRate: 4, loanYears: 10 },
+    catalog: { module: null, inverter: null, battery: null, wind: null },
     optimizer: {
       objective: "roi",
       panels: { min: 0, max: 48, step: 2 },
@@ -284,9 +288,18 @@ export function normalizeScenario(input: unknown): Scenario {
   s.version = 1;
   // Ältere Szenarien hatten einen Modulpreis inklusive Montage: Montage dort mit 0 ansetzen, damit die Summe gleich bleibt.
   const oldCosts = isPlain(input) && isPlain((input as { costs?: unknown }).costs) ? ((input as { costs: Record<string, unknown> }).costs) : null;
-  if (oldCosts && "panel" in oldCosts && !("mountingMaterial" in oldCosts) && !("mountingLabor" in oldCosts)) {
-    s.costs.mountingMaterial = 0;
-    s.costs.mountingLabor = 0;
+  if (oldCosts && "panel" in oldCosts && !("laborRate" in oldCosts)) {
+    // Bisher steckte die Arbeit im Modulpreis bzw. in den Grundpreisen von Wechselrichter und Speicher.
+    const oldLabor = Number(oldCosts.mountingLabor);
+    if (!("mountingMaterial" in oldCosts)) s.costs.mountingMaterial = 0;
+    s.costs.laborHoursPerPanel = Number.isFinite(oldLabor) && oldLabor > 0 ? Math.round((oldLabor / s.costs.laborRate) * 100) / 100 : 0;
+    s.costs.laborHoursInverter = 0;
+    s.costs.laborHoursBattery = 0;
+  }
+  delete (s.costs as unknown as Record<string, unknown>).mountingLabor;
+  for (const k of ["module", "inverter", "battery", "wind"] as const) {
+    const v = s.catalog[k];
+    s.catalog[k] = typeof v === "string" && /^[0-9a-f-]{36}$/i.test(v) ? v : null;
   }
   s.heatPump.heatLoad = curve(s.heatPump.heatLoad, base.heatPump.heatLoad);
   s.heatPump.cop = curve(s.heatPump.cop, base.heatPump.cop);

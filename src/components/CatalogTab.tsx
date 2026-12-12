@@ -331,7 +331,7 @@ function Details({ item, s, set, admin, reload }: { item: CatalogItem; s: Scenar
             <h3 className="mb-1 text-sm font-semibold">Ins Szenario übernehmen</h3>
             {item.category === "module" && (
               <p className="mb-2 text-xs text-muted">
-                Montage steht getrennt unter „Preise“: Material {fmt(s.costs.mountingMaterial)} € und Arbeit {fmt(s.costs.mountingLabor)} € je Modul.
+                Montage steht getrennt unter „Preise“: Material {fmt(s.costs.mountingMaterial)} € und {fmt(s.costs.laborHoursPerPanel, 2)} h Arbeit je Modul.
               </p>
             )}
             {preview.changes.length ? (
@@ -362,6 +362,7 @@ function Details({ item, s, set, admin, reload }: { item: CatalogItem; s: Scenar
                 onClick={() => {
                   set((d) => {
                     Object.assign(d, applyComponent(d, item).scenario);
+                    if (item.category !== "other") d.catalog[item.category] = item.id;
                   });
                   setApplied(true);
                 }}
