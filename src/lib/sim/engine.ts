@@ -424,7 +424,6 @@ export function economics(s: Scenario, sizes: Sizes, first: Flows, last: Flows):
     kwp: (sizes.panels * s.pv.panelWp) / 1000,
     rows,
     roi,
-    roiPerYear: roi / horizon,
     npv: capex.total > 0 ? npv : 0,
     irr: capex.total > 0 ? irr(cash) : null,
     payback,

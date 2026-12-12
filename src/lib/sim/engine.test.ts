@@ -169,6 +169,17 @@ describe("Optimierungsziele und Bedingungen", () => {
     return s;
   };
 
+  it("optimiert ROI annualisiert (= interner Zinsfuß) und liest irr als roi", () => {
+    const s = base();
+    s.optimizer.objective = "roi";
+    const p = prepare(s, syntheticWeather());
+    const r = optimize(p, s);
+    expect(r.best!.score).toBeCloseTo(r.best!.irr!, 12);
+    expect(Math.max(...r.top.map((c) => c.irr ?? -1))).toBeCloseTo(r.best!.irr!, 12);
+    const legacy = normalizeScenario({ ...s, optimizer: { ...s.optimizer, objective: "irr" } });
+    expect(legacy.optimizer.objective).toBe("roi");
+  });
+
   it("findet die günstigste Anlage mit Mindestautarkie", () => {
     const s = base();
     s.optimizer.objective = "minCapex";

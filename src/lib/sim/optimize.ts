@@ -43,7 +43,9 @@ export function scoreOf(objective: Objective, e: Economics, first: Flows): numbe
   switch (objective) {
     case "npv":
       return e.npv;
+    case "roi":
     case "irr":
+      // ROI pro Jahr = interner Zinsfuß
       return e.irr;
     case "autarky":
       return first.autarky;
@@ -52,7 +54,7 @@ export function scoreOf(objective: Objective, e: Economics, first: Flows): numbe
     case "minCapex":
       return -e.capex.total;
     default:
-      return e.roi;
+      return e.irr;
   }
 }
 

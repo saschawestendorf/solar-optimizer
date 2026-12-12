@@ -309,6 +309,7 @@ export function normalizeScenario(input: unknown): Scenario {
   s.wind.powerCurve = curve(s.wind.powerCurve, base.wind.powerCurve);
   s.inverter.mode = s.inverter.mode === "fixed" ? "fixed" : "auto";
   s.wind.refHeight = s.wind.refHeight === 50 ? 50 : 10;
+  if (s.optimizer.objective === "irr") s.optimizer.objective = "roi";
   s.optimizer.objective = OBJECTIVE_IDS.includes(s.optimizer.objective) ? s.optimizer.objective : "roi";
   const cons = s.optimizer.constraints;
   const num = (v: unknown, max: number) => (Number.isFinite(Number(v)) ? Math.min(max, Math.max(0, Number(v))) : 0);

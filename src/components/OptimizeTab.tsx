@@ -8,9 +8,8 @@ import type { SetScenario } from "./InputTabs";
 import { Button, Card, euro, fmt, Grid, NumberField, pct, Select, Stat } from "./ui";
 
 const OBJECTIVES: { value: Objective; label: string; short: string; hint: string }[] = [
-  { value: "roi", label: "ROI (Überschuss je eingesetztem Euro)", short: "ROI", hint: "Gesamtüberschuss über den Betrachtungszeitraum geteilt durch die Investition." },
+  { value: "roi", label: "ROI pro Jahr", short: "ROI p. a.", hint: "Jährliche Verzinsung des eingesetzten Geldes (interner Zinsfuß), vergleichbar mit einer Geldanlage." },
   { value: "npv", label: "Kapitalwert (Überschuss in Euro)", short: "Kapitalwert", hint: "Abgezinster Überschuss in Euro; bevorzugt größere Anlagen, solange sie sich lohnen." },
-  { value: "irr", label: "Rendite pro Jahr (interner Zinsfuß)", short: "Rendite pro Jahr", hint: "Jährliche Verzinsung des eingesetzten Geldes, vergleichbar mit einer Geldanlage." },
   { value: "autarky", label: "Höchste Autarkie", short: "Autarkie", hint: "Größter Anteil des Verbrauchs aus eigener Erzeugung; bei gleicher Autarkie gewinnt die günstigere Anlage. Mit „Höchstens investieren“ begrenzen." },
   { value: "selfConsumption", label: "Höchster Eigenverbrauch", short: "Eigenverbrauch", hint: "Größter Anteil der Erzeugung, der im Haus bleibt. Ohne Mindestautarkie gewinnt eine sehr kleine Anlage, deshalb eine Mindestautarkie setzen." },
   { value: "minCapex", label: "Geringste Investition", short: "Investition", hint: "Günstigste Auslegung, die alle Bedingungen erfüllt, zum Beispiel mindestens 70 % Autarkie." },
@@ -26,7 +25,7 @@ export interface OptimizeState {
 function formatScore(objective: Objective, v: number): string {
   if (objective === "npv") return euro(v);
   if (objective === "minCapex") return euro(-v);
-  return pct(v, objective === "irr" ? 1 : 0);
+  return pct(v, objective === "roi" || objective === "irr" ? 1 : 0);
 }
 
 export function OptimizeTab({
@@ -123,7 +122,7 @@ export function OptimizeTab({
               <Stat label="Speicher" value={`${fmt(r.best.sizes.batteryKwh, 1)} kWh`} />
               <Stat label="Windanlagen" value={`${r.best.sizes.windCount} Stück`} />
               {r.objective !== "minCapex" && <Stat label="Investition" value={euro(r.best.capex)} />}
-              <Stat label="Kapitalwert" value={euro(r.best.npv)} sub={`ROI ${pct(r.best.roi)} · Rendite ${pct(r.best.irr, 1)} pro Jahr`} />
+              <Stat label="Kapitalwert" value={euro(r.best.npv)} sub={`ROI ${pct(r.best.irr, 1)} p. a. · ${pct(r.best.roi)} über ${s.life.horizon} J.`} />
               <Stat label="Amortisation" value={r.best.payback === null ? "nicht erreicht" : `${fmt(r.best.payback, 1)} Jahre`} />
               <Stat label="Autarkie" value={pct(r.best.autarky)} sub={`Eigenverbrauch ${pct(r.best.selfConsumption)}`} />
             </Grid>
@@ -162,7 +161,7 @@ export function OptimizeTab({
               <table className="tabular w-full min-w-[720px] text-right text-sm">
                 <thead className="text-xs text-muted">
                   <tr>
-                    {["Module", "Speicher kWh", "Wind", "Investition", "ROI", "Kapitalwert", "Rendite p. a.", "Amortisation", "Autarkie", "Eigenverbr.", ""].map((c, i) => (
+                    {["Module", "Speicher kWh", "Wind", "Investition", "ROI p. a.", `ROI ${s.life.horizon} J.`, "Kapitalwert", "Amortisation", "Autarkie", "Eigenverbr.", ""].map((c, i) => (
                       <th key={i} className="px-2 py-2 font-medium">
                         {c}
                       </th>
@@ -176,9 +175,9 @@ export function OptimizeTab({
                       <td className="px-2 py-1">{fmt(c.sizes.batteryKwh, 1)}</td>
                       <td className="px-2 py-1">{c.sizes.windCount}</td>
                       <td className="px-2 py-1">{euro(c.capex)}</td>
+                      <td className="px-2 py-1">{pct(c.irr, 1)}</td>
                       <td className="px-2 py-1">{pct(c.roi)}</td>
                       <td className="px-2 py-1">{euro(c.npv)}</td>
-                      <td className="px-2 py-1">{pct(c.irr, 1)}</td>
                       <td className="px-2 py-1">{c.payback === null ? "–" : `${fmt(c.payback, 1)} J.`}</td>
                       <td className="px-2 py-1">{pct(c.autarky)}</td>
                       <td className="px-2 py-1">{pct(c.selfConsumption)}</td>

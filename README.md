@@ -1,7 +1,7 @@
 # Solar Optimizer
 
 Web-App zur Auslegung von Photovoltaik, Speicher und Kleinwindkraft für ein Wohnhaus.
-Sie rechnet ein ganzes Jahr in Stundenschritten durch und liefert am Ende eine Zahl: den ROI.
+Sie rechnet ein ganzes Jahr in Stundenschritten durch und liefert am Ende eine Zahl: den ROI pro Jahr.
 
 ## Was die App rechnet
 
@@ -19,8 +19,7 @@ Sie rechnet ein ganzes Jahr in Stundenschritten durch und liefert am Ende eine Z
    Restwert, Strompreissteigerung, Einspeisevergütung. Ergebnis: ROI, Kapitalwert, interner Zinsfuß,
    Amortisation, Liquidität je Jahr und Strombilanz.
 7. **Optimierung:** Rastersuche über Modulzahl, Speichergröße und Zahl der Windanlagen.
-   Ziel ist wahlweise ROI (Gesamtüberschuss über den Betrachtungszeitraum je investiertem Euro),
-   Kapitalwert, Rendite pro Jahr (interner Zinsfuß), höchste Autarkie, höchster Eigenverbrauch oder
+   Ziel ist wahlweise ROI pro Jahr (interner Zinsfuß), Kapitalwert, höchste Autarkie, höchster Eigenverbrauch oder
    geringste Investition. Nebenbedingungen: Mindestautarkie, Mindesteigenverbrauch, Höchstinvestition.
    Bei gleichem Zielwert gewinnt die günstigere Auslegung.
 
@@ -32,8 +31,9 @@ Die Rechnung läuft im Browser, die Optimierung in einem Web Worker. Der Rechenk
 - Der Speicher ist wechselstromseitig angebunden und lädt nur aus Überschuss.
 - Die Energieflüsse werden für das erste und das letzte Jahr simuliert und dazwischen linear
   interpoliert. So geht die Alterung der Module ein.
-- Der ROI ist der Überschuss über den Betrachtungszeitraum geteilt durch die Investition, vor
-  Finanzierung. Ein Kredit wirkt nur auf die Liquiditätsrechnung.
+- Der ROI wird annualisiert als interner Zinsfuß ausgewiesen: die jährliche Verzinsung des
+  eingesetzten Geldes, vor Finanzierung. Daneben steht der Gesamt-ROI (Überschuss über den
+  Betrachtungszeitraum geteilt durch die Investition). Ein Kredit wirkt nur auf die Liquiditätsrechnung.
 - Die Winddaten gelten für eine Rasterzelle von rund 50 km in freier Lage. Für einen Standort
   zwischen Häusern müssen Standortfaktor und Richtungsfaktoren angepasst werden, am besten anhand
   eigener Messwerte.

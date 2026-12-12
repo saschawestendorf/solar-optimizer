@@ -281,10 +281,10 @@ export interface Economics {
   inverterKw: number;
   kwp: number;
   rows: YearRow[];
-  /** Gesamtrendite über den Betrachtungszeitraum (Überschuss / Investition). */
+  /** Gesamt-ROI über den Betrachtungszeitraum (Überschuss / Investition), nicht annualisiert. */
   roi: number;
-  roiPerYear: number;
   npv: number;
+  /** Interner Zinsfuß = annualisierter ROI (ROI pro Jahr). */
   irr: number | null;
   payback: number | null;
   /** Stromgestehungskosten in ct/kWh. */
