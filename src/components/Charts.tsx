@@ -308,7 +308,7 @@ export function Heatmap({
             {hv === null || hv === undefined ? "nicht bewertbar" : format(hv)}
           </>
         ) : (
-          `Blass = niedrig (ab ${flat.length ? format(lowest) : "–"}), kräftig = hoch (bis ${flat.length ? format(hi) : "–"}). Klick übernimmt die Auslegung.`
+          `Blass = schlechter (${flat.length ? format(lowest) : "–"}), kräftig = besser (${flat.length ? format(hi) : "–"}). Klick übernimmt die Auslegung.`
         )}
       </Readout>
       <svg viewBox={`0 0 ${W} ${height}`} className="w-full" role="img" aria-label={`Raster ${xLabel} gegen ${yLabel}`} onPointerLeave={() => setHover(null)}>

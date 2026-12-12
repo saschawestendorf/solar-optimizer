@@ -19,7 +19,10 @@ Sie rechnet ein ganzes Jahr in Stundenschritten durch und liefert am Ende eine Z
    Restwert, Strompreissteigerung, Einspeisevergütung. Ergebnis: ROI, Kapitalwert, interner Zinsfuß,
    Amortisation, Liquidität je Jahr und Strombilanz.
 7. **Optimierung:** Rastersuche über Modulzahl, Speichergröße und Zahl der Windanlagen.
-   Ziel ist wahlweise ROI, Kapitalwert oder interner Zinsfuß.
+   Ziel ist wahlweise ROI (Gesamtüberschuss über den Betrachtungszeitraum je investiertem Euro),
+   Kapitalwert, Rendite pro Jahr (interner Zinsfuß), höchste Autarkie, höchster Eigenverbrauch oder
+   geringste Investition. Nebenbedingungen: Mindestautarkie, Mindesteigenverbrauch, Höchstinvestition.
+   Bei gleichem Zielwert gewinnt die günstigere Auslegung.
 
 Die Rechnung läuft im Browser, die Optimierung in einem Web Worker. Der Rechenkern liegt in
 `src/lib/sim` und hat keine Abhängigkeit zu React oder zur Datenbank.

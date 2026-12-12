@@ -7,10 +7,13 @@ import { Heatmap } from "./Charts";
 import type { SetScenario } from "./InputTabs";
 import { Button, Card, euro, fmt, Grid, NumberField, pct, Select, Stat } from "./ui";
 
-const OBJECTIVES: { value: Objective; label: string }[] = [
-  { value: "roi", label: "ROI (Überschuss je eingesetztem Euro)" },
-  { value: "npv", label: "Kapitalwert (Überschuss in Euro)" },
-  { value: "irr", label: "Interner Zinsfuß" },
+const OBJECTIVES: { value: Objective; label: string; short: string; hint: string }[] = [
+  { value: "roi", label: "ROI (Überschuss je eingesetztem Euro)", short: "ROI", hint: "Gesamtüberschuss über den Betrachtungszeitraum geteilt durch die Investition." },
+  { value: "npv", label: "Kapitalwert (Überschuss in Euro)", short: "Kapitalwert", hint: "Abgezinster Überschuss in Euro; bevorzugt größere Anlagen, solange sie sich lohnen." },
+  { value: "irr", label: "Rendite pro Jahr (interner Zinsfuß)", short: "Rendite pro Jahr", hint: "Jährliche Verzinsung des eingesetzten Geldes, vergleichbar mit einer Geldanlage." },
+  { value: "autarky", label: "Höchste Autarkie", short: "Autarkie", hint: "Größter Anteil des Verbrauchs aus eigener Erzeugung; bei gleicher Autarkie gewinnt die günstigere Anlage. Mit „Höchstens investieren“ begrenzen." },
+  { value: "selfConsumption", label: "Höchster Eigenverbrauch", short: "Eigenverbrauch", hint: "Größter Anteil der Erzeugung, der im Haus bleibt. Ohne Mindestautarkie gewinnt eine sehr kleine Anlage, deshalb eine Mindestautarkie setzen." },
+  { value: "minCapex", label: "Geringste Investition", short: "Investition", hint: "Günstigste Auslegung, die alle Bedingungen erfüllt, zum Beispiel mindestens 70 % Autarkie." },
 ];
 
 export interface OptimizeState {
@@ -21,7 +24,9 @@ export interface OptimizeState {
 }
 
 function formatScore(objective: Objective, v: number): string {
-  return objective === "npv" ? euro(v) : pct(v, objective === "irr" ? 1 : 0);
+  if (objective === "npv") return euro(v);
+  if (objective === "minCapex") return euro(-v);
+  return pct(v, objective === "irr" ? 1 : 0);
 }
 
 export function OptimizeTab({
@@ -61,7 +66,16 @@ export function OptimizeTab({
         <div className="space-y-3">
           <div className="max-w-md">
             <Select label="Ziel" value={o.objective} options={OBJECTIVES} onChange={(v) => set((d) => void (d.optimizer.objective = v))} />
+            <p className="mt-1 text-xs text-muted">{OBJECTIVES.find((x) => x.value === o.objective)?.hint}</p>
           </div>
+          <Grid cols={3}>
+            <NumberField label="Mindestens Autarkie" value={o.constraints.minAutarky} min={0} max={100} unit="%" hint="0 = keine Vorgabe" onChange={(v) => set((d) => void (d.optimizer.constraints.minAutarky = v))} />
+            <NumberField label="Mindestens Eigenverbrauch" value={o.constraints.minSelfConsumption} min={0} max={100} unit="%" hint="0 = keine Vorgabe" onChange={(v) => set((d) => void (d.optimizer.constraints.minSelfConsumption = v))} />
+            <NumberField label="Höchstens investieren" value={o.constraints.maxCapex} min={0} step={500} unit="€" hint="0 = keine Vorgabe" onChange={(v) => set((d) => void (d.optimizer.constraints.maxCapex = v))} />
+          </Grid>
+          {o.objective === "minCapex" && o.constraints.minAutarky === 0 && o.constraints.minSelfConsumption === 0 && (
+            <p className="text-xs text-bad">Für „Geringste Investition“ eine Mindestautarkie oder einen Mindesteigenverbrauch angeben, sonst gewinnt die kleinste Anlage.</p>
+          )}
           <Grid cols={3}>
             <NumberField label="Module von" value={o.panels.min} min={0} unit="Stück" onChange={(v) => set((d) => void (d.optimizer.panels.min = Math.round(v)))} />
             <NumberField label="Module bis" value={o.panels.max} min={0} unit="Stück" onChange={(v) => set((d) => void (d.optimizer.panels.max = Math.round(v)))} />
@@ -96,7 +110,7 @@ export function OptimizeTab({
         <>
           <Card
             title="Beste Auslegung"
-            hint={`${fmt(r.evaluated)} Kombinationen in ${fmt(r.durationMs / 1000, 1)} Sekunden gerechnet.`}
+            hint={`${fmt(r.evaluated)} Kombinationen in ${fmt(r.durationMs / 1000, 1)} Sekunden gerechnet, ${fmt(r.feasibleCount)} erfüllen die Bedingungen.`}
             actions={
               <Button variant="primary" onClick={() => onApply(r.best!.sizes)} disabled={same(r.best)}>
                 {same(r.best) ? "Übernommen" : "Auslegung übernehmen"}
@@ -104,12 +118,12 @@ export function OptimizeTab({
             }
           >
             <Grid>
-              <Stat big label={OBJECTIVES.find((x) => x.value === r.objective)!.label.split(" (")[0]} value={formatScore(r.objective, r.best.score)} />
+              <Stat big label={OBJECTIVES.find((x) => x.value === r.objective)!.short} value={formatScore(r.objective, r.best.score)} />
               <Stat label="Module" value={`${r.best.sizes.panels} Stück`} sub={`${fmt((r.best.sizes.panels * s.pv.panelWp) / 1000, 1)} kWp`} />
               <Stat label="Speicher" value={`${fmt(r.best.sizes.batteryKwh, 1)} kWh`} />
               <Stat label="Windanlagen" value={`${r.best.sizes.windCount} Stück`} />
-              <Stat label="Investition" value={euro(r.best.capex)} />
-              <Stat label="Kapitalwert" value={euro(r.best.npv)} />
+              {r.objective !== "minCapex" && <Stat label="Investition" value={euro(r.best.capex)} />}
+              <Stat label="Kapitalwert" value={euro(r.best.npv)} sub={`ROI ${pct(r.best.roi)} · Rendite ${pct(r.best.irr, 1)} pro Jahr`} />
               <Stat label="Amortisation" value={r.best.payback === null ? "nicht erreicht" : `${fmt(r.best.payback, 1)} Jahre`} />
               <Stat label="Autarkie" value={pct(r.best.autarky)} sub={`Eigenverbrauch ${pct(r.best.selfConsumption)}`} />
             </Grid>
@@ -117,7 +131,7 @@ export function OptimizeTab({
 
           <Card
             title="Module gegen Speicher"
-            hint="Jedes Feld ist eine durchgerechnete Auslegung. Das umrandete Feld ist das Optimum."
+            hint="Jedes Feld ist eine durchgerechnete Auslegung. Das umrandete Feld ist das Optimum. Leere Felder erfüllen die Bedingungen nicht."
             actions={
               r.windAxis.length > 1 ? (
                 <div className="w-48">
@@ -148,7 +162,7 @@ export function OptimizeTab({
               <table className="tabular w-full min-w-[720px] text-right text-sm">
                 <thead className="text-xs text-muted">
                   <tr>
-                    {["Module", "Speicher kWh", "Wind", "Investition", "ROI", "Kapitalwert", "Interner Zins", "Amortisation", "Autarkie", ""].map((c, i) => (
+                    {["Module", "Speicher kWh", "Wind", "Investition", "ROI", "Kapitalwert", "Rendite p. a.", "Amortisation", "Autarkie", "Eigenverbr.", ""].map((c, i) => (
                       <th key={i} className="px-2 py-2 font-medium">
                         {c}
                       </th>
@@ -167,6 +181,7 @@ export function OptimizeTab({
                       <td className="px-2 py-1">{pct(c.irr, 1)}</td>
                       <td className="px-2 py-1">{c.payback === null ? "–" : `${fmt(c.payback, 1)} J.`}</td>
                       <td className="px-2 py-1">{pct(c.autarky)}</td>
+                      <td className="px-2 py-1">{pct(c.selfConsumption)}</td>
                       <td className="px-2 py-1">
                         <Button variant="ghost" onClick={() => onApply(c.sizes)} disabled={same(c)}>
                           {same(c) ? "Aktiv" : "Übernehmen"}
@@ -180,7 +195,11 @@ export function OptimizeTab({
           </Card>
         </>
       )}
-      {r && !r.best && <Card>Im gewählten Bereich gibt es keine bewertbare Auslegung. Bitte den Bereich erweitern.</Card>}
+      {r && !r.best && (
+        <Card>
+          Keine Auslegung im gewählten Bereich erfüllt die Bedingungen. Bereich erweitern (mehr Module, größerer Speicher) oder Vorgaben lockern.
+        </Card>
+      )}
     </div>
   );
 }

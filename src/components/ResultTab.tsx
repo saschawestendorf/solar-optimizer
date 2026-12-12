@@ -49,11 +49,11 @@ export function ResultTab({ s, prepared, result }: { s: Scenario; prepared: Prep
           big
           label={`ROI über ${s.life.horizon} Jahre`}
           value={pct(econ.roi)}
-          sub={`${pct(econ.roiPerYear, 1)} pro Jahr · Überschuss ${euro(econ.rows.at(-1)?.cumulative)} auf ${euro(econ.capex.total)} Investition`}
+          sub={`Überschuss ${euro(econ.rows.at(-1)?.cumulative)} nach ${s.life.horizon} Jahren auf ${euro(econ.capex.total)} Investition. Das entspricht einer Rendite von ${pct(econ.irr, 1)} pro Jahr.`}
         />
         <Grid>
           <Stat label="Kapitalwert" value={euro(econ.npv)} sub={`bei ${fmt(s.finance.discountRate, 1)} % Kalkulationszins`} />
-          <Stat label="Interner Zinsfuß" value={pct(econ.irr, 1)} />
+          <Stat label="Rendite pro Jahr" value={pct(econ.irr, 1)} sub="interner Zinsfuß, vergleichbar mit einer Geldanlage" />
           <Stat label="Amortisation" value={econ.payback === null ? "nicht erreicht" : `${fmt(econ.payback, 1)} Jahre`} />
           <Stat label="Stromgestehungskosten" value={econ.lcoe === null ? "–" : `${fmt(econ.lcoe, 1)} ct/kWh`} />
           <Stat label="Autarkie" value={pct(first.autarky)} sub="Anteil des Verbrauchs aus eigener Erzeugung" />

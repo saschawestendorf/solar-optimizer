@@ -460,9 +460,14 @@ export default function App() {
           <div className="tabular flex flex-wrap items-baseline gap-x-5 gap-y-1 text-sm">
             {econ && result ? (
               <>
-                <span>
-                  <span className="text-muted">ROI </span>
+                <span title={`Gesamtüberschuss nach ${scenario.life.horizon} Jahren geteilt durch die Investition`}>
+                  <span className="text-muted">ROI {scenario.life.horizon} J. </span>
                   <span className="text-xl font-semibold">{pct(econ.roi)}</span>
+                </span>
+                <span title="Interner Zinsfuß: jährliche Verzinsung des eingesetzten Geldes">
+                  <span className="text-muted">Rendite </span>
+                  <span className="font-semibold">{pct(econ.irr, 1)}</span>
+                  <span className="text-muted"> p. a.</span>
                 </span>
                 <span>
                   <span className="text-muted">Investition </span>

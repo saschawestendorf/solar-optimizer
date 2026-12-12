@@ -15,6 +15,8 @@ export interface Candidate {
 
 export interface OptimizeResult {
   objective: Objective;
+  /** Zahl der Auslegungen, die alle Nebenbedingungen erfüllen. */
+  feasibleCount: number;
   best: Candidate | null;
   top: Candidate[];
   panelAxis: number[];
@@ -35,11 +37,31 @@ function axis(min: number, max: number, step: number): number[] {
   return out;
 }
 
-function scoreOf(objective: Objective, e: Economics): number | null {
+/** Zielwert, größer ist besser. Mindestinvestition wird als negativer Betrag gewertet. */
+export function scoreOf(objective: Objective, e: Economics, first: Flows): number | null {
   if (e.capex.total <= 0) return null;
-  if (objective === "npv") return e.npv;
-  if (objective === "irr") return e.irr;
-  return e.roi;
+  switch (objective) {
+    case "npv":
+      return e.npv;
+    case "irr":
+      return e.irr;
+    case "autarky":
+      return first.autarky;
+    case "selfConsumption":
+      return first.selfConsumption;
+    case "minCapex":
+      return -e.capex.total;
+    default:
+      return e.roi;
+  }
+}
+
+/** Erfüllt eine Auslegung die Nebenbedingungen (0 = aus)? */
+export function feasible(c: Scenario["optimizer"]["constraints"], e: Economics, first: Flows): boolean {
+  if (c.minAutarky > 0 && first.autarky * 100 < c.minAutarky - 1e-9) return false;
+  if (c.minSelfConsumption > 0 && first.selfConsumption * 100 < c.minSelfConsumption - 1e-9) return false;
+  if (c.maxCapex > 0 && e.capex.total > c.maxCapex) return false;
+  return true;
 }
 
 /** Vollständige Rastersuche über Modulzahl, Speichergröße und Zahl der Windanlagen. */
@@ -67,7 +89,7 @@ export function optimize(p: Prepared, s: Scenario, onProgress?: (done: number, t
         const first: Flows = simulate(p, s, pvFirst, sizes.windCount, sizes.batteryKwh);
         const last: Flows = simulate(p, s, pvLast, sizes.windCount, sizes.batteryKwh);
         const econ = economics(s, sizes, first, last);
-        const score = scoreOf(o.objective, econ);
+        const score = feasible(o.constraints, econ, first) ? scoreOf(o.objective, econ, first) : null;
         grid[wi][pi][bi] = score;
         if (score !== null && Number.isFinite(score)) {
           all.push({
@@ -88,9 +110,11 @@ export function optimize(p: Prepared, s: Scenario, onProgress?: (done: number, t
     }
   }
 
-  all.sort((a, b) => b.score - a.score);
+  // Bei gleichem Zielwert (z. B. gleiche Autarkie) gewinnt die günstigere Auslegung.
+  all.sort((a, b) => (Math.abs(b.score - a.score) > 1e-9 ? b.score - a.score : a.capex - b.capex));
   return {
     objective: o.objective,
+    feasibleCount: all.length,
     best: all[0] ?? null,
     top: all.slice(0, 15),
     panelAxis,
