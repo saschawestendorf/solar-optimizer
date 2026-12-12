@@ -2,8 +2,6 @@ import type { Scenario, XY } from "../sim/types";
 import type { CatalogItem } from "./types";
 
 export interface ApplyOptions {
-  /** Unterkonstruktion und Montage je Modul in € (nur Module). */
-  mountingPerPanel?: number;
   /** Preis überschreiben, sonst der aktuelle Katalogpreis. */
   price?: number | null;
 }
@@ -47,10 +45,8 @@ export function applyComponent(s: Scenario, item: CatalogItem, opts: ApplyOption
     if (sp.tempCoeffPmaxPctPerK !== undefined) set("Temperaturkoeffizient", s.pv.tempCoeff, sp.tempCoeffPmaxPctPerK, (v) => (next.pv.tempCoeff = v), " %/K");
     if (sp.nmotC) set("Zelltemperatur NOCT", s.pv.noct, sp.nmotC, (v) => (next.pv.noct = v), " °C");
     if (sp.annualDegradationPct !== undefined) set("Alterung der Module", s.pv.degradation, sp.annualDegradationPct, (v) => (next.pv.degradation = v), " %/Jahr");
-    if (price) {
-      const mounting = Math.max(0, opts.mountingPerPanel ?? 0);
-      set("Modul inklusive Montage", s.costs.panel, round(price + mounting, 0), (v) => (next.costs.panel = v), " €/Stück");
-    }
+    // Montage (Material und Arbeit) steht getrennt im Szenario und bleibt unverändert.
+    if (price) set("Modulpreis", s.costs.panel, round(price, 2), (v) => (next.costs.panel = v), " €/Stück");
   } else if (item.category === "inverter") {
     if (sp.acKw) {
       set("Wechselrichter", s.inverter.mode === "fixed" ? "feste Leistung" : "automatisch", "feste Leistung", () => (next.inverter.mode = "fixed"));

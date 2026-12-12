@@ -496,7 +496,9 @@ export function MoneyTab({ s, set }: TabProps) {
 
       <Card title="Anschaffungskosten" hint="Die Vorgaben sind Richtwerte. Eigene Angebote hier eintragen.">
         <Grid>
-          <NumberField label="Modul inklusive Montage" value={s.costs.panel} min={0} step={5} unit="€/Stück" onChange={(v) => set((d) => void (d.costs.panel = v))} />
+          <NumberField label="Modulpreis" value={s.costs.panel} min={0} step={5} unit="€/Stück" hint="ohne Montage" onChange={(v) => set((d) => void (d.costs.panel = v))} />
+          <NumberField label="Montage Material" value={s.costs.mountingMaterial} min={0} step={5} unit="€/Modul" hint="Unterkonstruktion, Haken, Schienen, Klemmen" onChange={(v) => set((d) => void (d.costs.mountingMaterial = v))} />
+          <NumberField label="Montage Arbeit" value={s.costs.mountingLabor} min={0} step={5} unit="€/Modul" hint="Arbeitslohn für Unterkonstruktion und Module" onChange={(v) => set((d) => void (d.costs.mountingLabor = v))} />
           <NumberField label="PV-Fixkosten" value={s.costs.pvFixed} min={0} step={100} unit="€" hint="Gerüst, Elektrik, Anmeldung" onChange={(v) => set((d) => void (d.costs.pvFixed = v))} />
           <NumberField label="Wechselrichter Grundpreis" value={s.costs.inverterFixed} min={0} step={50} unit="€" onChange={(v) => set((d) => void (d.costs.inverterFixed = v))} />
           <NumberField label="Wechselrichter je kW" value={s.costs.inverterPerKw} min={0} step={5} unit="€/kW" onChange={(v) => set((d) => void (d.costs.inverterPerKw = v))} />

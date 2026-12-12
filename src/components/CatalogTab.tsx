@@ -11,7 +11,6 @@ type Sort = "unit" | "price" | "power" | "name";
 
 const date = (iso: string | null | undefined) => (iso ? new Date(iso).toLocaleDateString("de-DE") : "–");
 const yesNo = (v: boolean | undefined) => (v === undefined ? "–" : v ? "ja" : "nein");
-const MOUNTING_KEY = "solar-optimizer:mounting-per-panel";
 
 /** Leistungskennzahl zum Sortieren je Kategorie. */
 function power(i: CatalogItem): number {
@@ -293,13 +292,8 @@ export function CatalogTab({ s, set }: { s: Scenario; set: SetScenario }) {
 }
 
 function Details({ item, s, set, admin, reload }: { item: CatalogItem; s: Scenario; set: SetScenario; admin: boolean; reload: () => Promise<void> }) {
-  const [mounting, setMounting] = useState(100);
   const [applied, setApplied] = useState(false);
-  useEffect(() => {
-    const saved = Number(localStorage.getItem(MOUNTING_KEY));
-    if (Number.isFinite(saved) && saved > 0) setMounting(saved);
-  }, []);
-  const preview = useMemo(() => (APPLICABLE.has(item.category) ? applyComponent(s, item, { mountingPerPanel: mounting }) : null), [s, item, mounting]);
+  const preview = useMemo(() => (APPLICABLE.has(item.category) ? applyComponent(s, item) : null), [s, item]);
   const specs = (Object.keys(SPEC_LABEL) as (keyof Specs)[]).filter((k) => item.specs[k] !== undefined).map((k) => [k, item.specs[k]] as [keyof Specs, unknown]);
 
   return (
@@ -336,20 +330,9 @@ function Details({ item, s, set, admin, reload }: { item: CatalogItem; s: Scenar
           <div className="rounded-lg border border-line bg-surface p-3">
             <h3 className="mb-1 text-sm font-semibold">Ins Szenario übernehmen</h3>
             {item.category === "module" && (
-              <div className="mb-3 max-w-xs">
-                <NumberField
-                  label="Unterkonstruktion und Montage je Modul"
-                  value={mounting}
-                  min={0}
-                  step={5}
-                  unit="€"
-                  hint="Annahme, durch den Wert aus dem Installateursangebot ersetzen"
-                  onChange={(v) => {
-                    setMounting(v);
-                    localStorage.setItem(MOUNTING_KEY, String(v));
-                  }}
-                />
-              </div>
+              <p className="mb-2 text-xs text-muted">
+                Montage steht getrennt unter „Preise“: Material {fmt(s.costs.mountingMaterial)} € und Arbeit {fmt(s.costs.mountingLabor)} € je Modul.
+              </p>
             )}
             {preview.changes.length ? (
               <table className="mb-3 w-full text-sm">
@@ -378,7 +361,7 @@ function Details({ item, s, set, admin, reload }: { item: CatalogItem; s: Scenar
                 disabled={!preview.changes.length}
                 onClick={() => {
                   set((d) => {
-                    Object.assign(d, applyComponent(d, item, { mountingPerPanel: mounting }).scenario);
+                    Object.assign(d, applyComponent(d, item).scenario);
                   });
                   setApplied(true);
                 }}

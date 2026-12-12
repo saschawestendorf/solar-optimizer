@@ -345,7 +345,7 @@ export const TOOLS: ToolDef<Ctx>[] = [
     name: "apply_component",
     title: "Komponente ins Szenario übernehmen",
     description:
-      "Überträgt Datenblattwerte und Preis einer Komponente in ein gespeichertes Szenario. Modul: Leistung, Temperaturkoeffizient, NOCT, Alterung, Preis je Modul plus mountingPerPanel. " +
+      "Überträgt Datenblattwerte und Preis einer Komponente in ein gespeichertes Szenario. Modul: Leistung, Temperaturkoeffizient, NOCT, Alterung, Modulpreis (Montage für Material und Arbeit steht getrennt in costs.mountingMaterial und costs.mountingLabor und bleibt unverändert). " +
       "Wechselrichter: feste Nennleistung, Wirkungsgradkurve auf den Datenblatt-Höchstwert skaliert, Preis als Grundpreis. " +
       "Speicher: nutzbare Kapazität, Leistung, Wirkungsgrade, Preis je kWh. Kleinwind: Name, Kennlinie, Preis je Anlage. Liefert die Liste der Änderungen.",
     inputSchema: {
@@ -353,7 +353,6 @@ export const TOOLS: ToolDef<Ctx>[] = [
       properties: {
         scenarioId: { type: "string", description: "Szenario-ID aus list_scenarios" },
         componentId: { type: "string", description: "Komponenten-ID aus search_components" },
-        mountingPerPanel: { type: "number", minimum: 0, description: "Nur Module: Unterkonstruktion und Montage je Modul in Euro" },
         price: { type: "number", minimum: 0, description: "Optional: eigener Preis statt Katalogpreis, z. B. aus einem Angebot" },
       },
       required: ["scenarioId", "componentId"],
@@ -363,7 +362,6 @@ export const TOOLS: ToolDef<Ctx>[] = [
       if (!APPLICABLE.has(item.category)) throw new ToolError("Zubehör lässt sich nicht direkt übernehmen; Preis bei Bedarf über update_scenario in costs eintragen.");
       const { id, scenario } = await loadScenario(ctx, a.scenarioId);
       const { scenario: next, changes } = applyComponent(scenario, item, {
-        mountingPerPanel: typeof a.mountingPerPanel === "number" ? a.mountingPerPanel : undefined,
         price: typeof a.price === "number" && a.price > 0 ? a.price : undefined,
       });
       const s = parseScenario(next);
