@@ -160,6 +160,60 @@ describe("Optimierung", () => {
   });
 });
 
+describe("Optimierungsziele und Bedingungen", () => {
+  const base = () => {
+    const s = defaultScenario();
+    s.optimizer.panels = { min: 0, max: 40, step: 4 };
+    s.optimizer.battery = { min: 0, max: 15, step: 5 };
+    s.optimizer.wind = { min: 0, max: 0 };
+    return s;
+  };
+
+  it("findet die günstigste Anlage mit Mindestautarkie", () => {
+    const s = base();
+    s.optimizer.objective = "minCapex";
+    s.optimizer.constraints.minAutarky = 50;
+    const p = prepare(s, syntheticWeather());
+    const r = optimize(p, s);
+    expect(r.best).not.toBeNull();
+    expect(r.best!.autarky).toBeGreaterThanOrEqual(0.5);
+    // Keine billigere Auslegung im Raster erreicht die 50 %.
+    for (const panels of [0, 4, 8, 12, 16, 20, 24, 28, 32, 36, 40]) {
+      for (const batteryKwh of [0, 5, 10, 15]) {
+        const e = evaluate(p, s, { panels, batteryKwh, windCount: 0 });
+        if (e.econ.capex.total > 0 && e.econ.capex.total < r.best!.capex - 1e-6) expect(e.first.autarky).toBeLessThan(0.5);
+      }
+    }
+  });
+
+  it("maximiert Autarkie und nimmt bei Gleichstand die günstigere Anlage", () => {
+    const s = base();
+    s.optimizer.objective = "autarky";
+    const p = prepare(s, syntheticWeather());
+    const r = optimize(p, s);
+    const best = Math.max(...r.top.map((c) => c.autarky));
+    expect(r.best!.autarky).toBeCloseTo(best, 9);
+    const tied = r.top.filter((c) => Math.abs(c.autarky - best) < 1e-9);
+    expect(r.best!.capex).toBe(Math.min(...tied.map((c) => c.capex)));
+  });
+
+  it("hält Budget und Mindesteigenverbrauch ein und meldet, wenn nichts passt", () => {
+    const s = base();
+    s.optimizer.objective = "autarky";
+    s.optimizer.constraints = { minAutarky: 0, minSelfConsumption: 40, maxCapex: 12000 };
+    const p = prepare(s, syntheticWeather());
+    const r = optimize(p, s);
+    for (const c of r.top) {
+      expect(c.capex).toBeLessThanOrEqual(12000);
+      expect(c.selfConsumption).toBeGreaterThanOrEqual(0.4);
+    }
+    s.optimizer.constraints = { minAutarky: 99.9, minSelfConsumption: 0, maxCapex: 1000 };
+    const none = optimize(p, s);
+    expect(none.best).toBeNull();
+    expect(none.feasibleCount).toBe(0);
+  });
+});
+
 describe("Import", () => {
   it("ergänzt fehlende Werte und verwirft Unsinn", () => {
     const s = normalizeScenario({ name: "Test", pv: { panels: "viele", panelWp: 500 }, wind: { refHeight: 80 } });

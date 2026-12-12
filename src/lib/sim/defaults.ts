@@ -1,4 +1,4 @@
-import type { Appliance, Scenario, XY } from "./types";
+import { OBJECTIVE_IDS, type Appliance, type Scenario, type XY } from "./types";
 
 const flat = (value: number) => new Array<number>(24).fill(value);
 
@@ -238,6 +238,7 @@ export function defaultScenario(): Scenario {
     catalog: { module: null, inverter: null, battery: null, wind: null },
     optimizer: {
       objective: "roi",
+      constraints: { minAutarky: 0, minSelfConsumption: 0, maxCapex: 0 },
       panels: { min: 0, max: 48, step: 2 },
       battery: { min: 0, max: 20, step: 2.5 },
       wind: { min: 0, max: 2 },
@@ -308,7 +309,10 @@ export function normalizeScenario(input: unknown): Scenario {
   s.wind.powerCurve = curve(s.wind.powerCurve, base.wind.powerCurve);
   s.inverter.mode = s.inverter.mode === "fixed" ? "fixed" : "auto";
   s.wind.refHeight = s.wind.refHeight === 50 ? 50 : 10;
-  s.optimizer.objective = (["roi", "npv", "irr"] as const).includes(s.optimizer.objective) ? s.optimizer.objective : "roi";
+  s.optimizer.objective = OBJECTIVE_IDS.includes(s.optimizer.objective) ? s.optimizer.objective : "roi";
+  const cons = s.optimizer.constraints;
+  const num = (v: unknown, max: number) => (Number.isFinite(Number(v)) ? Math.min(max, Math.max(0, Number(v))) : 0);
+  s.optimizer.constraints = { minAutarky: num(cons?.minAutarky, 100), minSelfConsumption: num(cons?.minSelfConsumption, 100), maxCapex: num(cons?.maxCapex, 10_000_000) };
   s.household.appliances = (Array.isArray(s.household.appliances) ? s.household.appliances : [])
     .filter(isPlain)
     .slice(0, 60)

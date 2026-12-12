@@ -22,7 +22,8 @@ export interface Surface {
   maxPanels: number;
 }
 
-export type Objective = "roi" | "npv" | "irr";
+export type Objective = "roi" | "npv" | "irr" | "autarky" | "selfConsumption" | "minCapex";
+export const OBJECTIVE_IDS: Objective[] = ["roi", "npv", "irr", "autarky", "selfConsumption", "minCapex"];
 
 export interface Range {
   min: number;
@@ -191,6 +192,8 @@ export interface Scenario {
   };
   optimizer: {
     objective: Objective;
+    /** Nebenbedingungen, 0 = aus. Autarkie und Eigenverbrauch in %, Investition in €. */
+    constraints: { minAutarky: number; minSelfConsumption: number; maxCapex: number };
     panels: Range;
     battery: Range;
     wind: { min: number; max: number };
