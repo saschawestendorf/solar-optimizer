@@ -62,6 +62,36 @@ Tests: `npm test`. Typprüfung: `npm run typecheck`.
 - Ohne Konto bleibt das Szenario im Browser. Export und Import als JSON gehen immer.
 - Mit Konto lassen sich Szenarien in der Datenbank speichern.
 - Der Tarif steht in `users.plan` (`free` oder `pro`) und begrenzt die Zahl gespeicherter Szenarien
-  (`PLAN_LIMITS` in `src/lib/auth.ts`). Eine Bezahlung ist noch nicht angebunden; der Tarif wird
-  bisher direkt in der Datenbank gesetzt.
+  (`PLAN_LIMITS` in `src/lib/auth.ts`). Gesetzt wird er vom Stripe-Webhook.
 - Anmeldung und Registrierung haben noch keine Begrenzung der Versuche.
+
+## Bezahlung über Stripe
+
+Der Wechsel auf Pro läuft über Stripe Checkout, Kündigung und Rechnungen über das Stripe-Kundenportal.
+Ist der Preis wiederkehrend, entsteht ein Abo; ist er einmalig, wird Pro dauerhaft freigeschaltet.
+
+Einrichtung:
+
+1. In Stripe ein Produkt „Solar Optimizer Pro“ mit einem Preis anlegen und die Preis-ID (`price_…`) notieren.
+2. Webhook-Endpunkt `https://<domain>/api/stripe/webhook` anlegen mit den Ereignissen
+   `checkout.session.completed`, `checkout.session.async_payment_succeeded`,
+   `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`.
+3. Kundenportal in Stripe aktivieren (Einstellungen → Billing → Kundenportal).
+4. Variablen setzen: `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_ID`, optional `APP_URL`.
+
+Ohne `STRIPE_SECRET_KEY` und `STRIPE_PRICE_ID` blendet die App den Bezahlweg aus.
+Lokal lassen sich Ereignisse mit `stripe listen --forward-to localhost:3000/api/stripe/webhook` testen.
+
+## MCP-Server
+
+Unter `/api/mcp` läuft ein MCP-Server (Streamable HTTP, zustandslos, JSON-Antworten). Anmeldung per
+persönlichem Token, das im Konto-Dialog („Konto, Tarif und MCP“) erzeugt wird:
+
+```
+claude mcp add --transport http solar-optimizer https://<domain>/api/mcp --header "Authorization: Bearer so_…"
+```
+
+Werkzeuge: `list_scenarios`, `get_scenario`, `get_default_scenario`, `create_scenario`, `update_scenario`,
+`delete_scenario`, `load_weather`, `evaluate_scenario`, `optimize_scenario` (höchstens 5000 Kombinationen),
+`list_appliance_templates`. Änderungen werden tief in das Szenario gemischt; Listen werden ersetzt.
+Tokens werden nur als SHA-256-Hash gespeichert und lassen sich im Konto widerrufen.

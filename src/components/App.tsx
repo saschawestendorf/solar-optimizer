@@ -7,6 +7,7 @@ import type { OptimizeResult } from "@/lib/sim/optimize";
 import type { Scenario, Sizes, Weather } from "@/lib/sim/types";
 import { LoadTab, MoneyTab, SiteTab, SystemTab, type SetScenario, type WeatherState } from "./InputTabs";
 import { OptimizeTab, type OptimizeState } from "./OptimizeTab";
+import { AccountPanel, startCheckout, type Billing } from "./AccountPanel";
 import { ResultTab } from "./ResultTab";
 import { Button, Card, euro, fmt, pct } from "./ui";
 
@@ -25,6 +26,7 @@ interface Account {
   user: { id: string; email: string; plan: string } | null;
   accounts: boolean;
   limits?: { scenarios: number } | null;
+  billing?: Billing;
 }
 interface SavedScenario {
   id: string;
@@ -32,10 +34,19 @@ interface SavedScenario {
   updated_at: string;
 }
 
+class ApiError extends Error {
+  constructor(
+    message: string,
+    readonly status: number,
+  ) {
+    super(message);
+  }
+}
+
 async function api<T>(url: string, init?: RequestInit): Promise<T> {
   const res = await fetch(url, init);
   const json = (await res.json().catch(() => ({}))) as T & { error?: string };
-  if (!res.ok) throw new Error(json.error ?? `Fehler ${res.status}`);
+  if (!res.ok) throw new ApiError(json.error ?? `Fehler ${res.status}`, res.status);
   return json;
 }
 
@@ -109,7 +120,8 @@ export default function App() {
   const [saved, setSaved] = useState<SavedScenario[]>([]);
   const [savedId, setSavedId] = useState<string | null>(null);
   const [dialog, setDialog] = useState(false);
-  const [notice, setNotice] = useState<{ text: string; bad?: boolean } | null>(null);
+  const [notice, setNotice] = useState<{ text: string; bad?: boolean; upgrade?: boolean } | null>(null);
+  const [panel, setPanel] = useState(false);
   const worker = useRef<Worker | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
 
@@ -158,6 +170,22 @@ export default function App() {
   }, []);
   useEffect(() => {
     void refreshAccount();
+  }, [refreshAccount]);
+
+  // Rückkehr vom Stripe-Checkout: Hinweis zeigen und Tarif nachladen, sobald der Webhook verarbeitet ist.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const result = params.get("checkout");
+    if (!result) return;
+    params.delete("checkout");
+    const rest = params.toString();
+    window.history.replaceState(null, "", window.location.pathname + (rest ? `?${rest}` : ""));
+    if (result === "success") {
+      setNotice({ text: "Danke. Die Zahlung ist eingegangen, Pro wird in wenigen Sekunden freigeschaltet." });
+      const timers = [2000, 6000, 15000].map((ms) => setTimeout(() => void refreshAccount(), ms));
+      return () => timers.forEach(clearTimeout);
+    }
+    setNotice({ text: "Der Wechsel auf Pro wurde abgebrochen. Es wurde nichts berechnet." });
   }, [refreshAccount]);
 
   // Gespeicherte Wetterdaten zum Standort suchen.
@@ -235,9 +263,9 @@ export default function App() {
 
   if (!scenario) return <div className="p-8 text-sm text-muted">Lade …</div>;
 
-  const say = (text: string, bad = false) => {
-    setNotice({ text, bad });
-    setTimeout(() => setNotice(null), 5000);
+  const say = (text: string, bad = false, upgrade = false) => {
+    setNotice({ text, bad, upgrade });
+    setTimeout(() => setNotice(null), upgrade ? 15000 : 5000);
   };
 
   async function save(asNew: boolean) {
@@ -252,7 +280,8 @@ export default function App() {
       await refreshAccount();
       say(`„${scenario.name}“ ist gespeichert.`);
     } catch (e) {
-      say(e instanceof Error ? e.message : "Speichern fehlgeschlagen", true);
+      const limitHit = e instanceof ApiError && e.status === 402;
+      say(e instanceof Error ? e.message : "Speichern fehlgeschlagen", true, limitHit && Boolean(account.billing?.enabled) && account.user?.plan !== "pro");
     }
   }
 
@@ -363,15 +392,25 @@ export default function App() {
                     ))}
                     {saved.length === 0 && <li className="py-2 text-sm text-muted">Noch nichts gespeichert.</li>}
                   </ul>
-                  <Button
-                    onClick={async () => {
-                      await api("/api/auth/logout", { method: "POST" });
-                      setSavedId(null);
-                      await refreshAccount();
-                    }}
-                  >
-                    Abmelden
-                  </Button>
+                  <div className="flex gap-2">
+                    <Button
+                      onClick={() => {
+                        document.querySelectorAll("header details[open]").forEach((d) => d.removeAttribute("open"));
+                        setPanel(true);
+                      }}
+                    >
+                      Konto, Tarif und MCP
+                    </Button>
+                    <Button
+                      onClick={async () => {
+                        await api("/api/auth/logout", { method: "POST" });
+                        setSavedId(null);
+                        await refreshAccount();
+                      }}
+                    >
+                      Abmelden
+                    </Button>
+                  </div>
                 </div>
               </details>
             ) : (
@@ -385,6 +424,16 @@ export default function App() {
       {notice && (
         <div role="status" className={`mb-3 rounded-lg border border-line bg-surface px-3 py-2 text-sm ${notice.bad ? "text-bad" : ""}`}>
           {notice.text}
+          {notice.upgrade && (
+            <span className="ml-3 inline-block">
+              <Button
+                variant="primary"
+                onClick={() => startCheckout().catch((e: unknown) => say(e instanceof Error ? e.message : "Bezahlung nicht erreichbar", true))}
+              >
+                Auf Pro wechseln
+              </Button>
+            </span>
+          )}
         </div>
       )}
 
@@ -455,6 +504,16 @@ export default function App() {
           ))}
         {tab === "optimize" && <OptimizeTab s={scenario} set={set} state={opt} onRun={runOptimizer} onApply={applySizes} ready={Boolean(weather)} />}
       </main>
+
+      {panel && account.user && (
+        <AccountPanel
+          email={account.user.email}
+          plan={account.user.plan}
+          billing={account.billing ?? { enabled: false }}
+          scenarioLimit={account.limits?.scenarios ?? null}
+          onClose={() => setPanel(false)}
+        />
+      )}
 
       {dialog && (
         <AccountDialog
