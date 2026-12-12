@@ -22,7 +22,8 @@ export interface Surface {
   maxPanels: number;
 }
 
-export type Objective = "roi" | "npv" | "irr";
+export type Objective = "roi" | "npv" | "irr" | "autarky" | "selfConsumption" | "minCapex";
+export const OBJECTIVE_IDS: Objective[] = ["roi", "npv", "irr", "autarky", "selfConsumption", "minCapex"];
 
 export interface Range {
   min: number;
@@ -191,6 +192,8 @@ export interface Scenario {
   };
   optimizer: {
     objective: Objective;
+    /** Nebenbedingungen, 0 = aus. Autarkie und Eigenverbrauch in %, Investition in €. */
+    constraints: { minAutarky: number; minSelfConsumption: number; maxCapex: number };
     panels: Range;
     battery: Range;
     wind: { min: number; max: number };
@@ -278,10 +281,10 @@ export interface Economics {
   inverterKw: number;
   kwp: number;
   rows: YearRow[];
-  /** Gesamtrendite über den Betrachtungszeitraum (Überschuss / Investition). */
+  /** Gesamt-ROI über den Betrachtungszeitraum (Überschuss / Investition), nicht annualisiert. */
   roi: number;
-  roiPerYear: number;
   npv: number;
+  /** Interner Zinsfuß = annualisierter ROI (ROI pro Jahr). */
   irr: number | null;
   payback: number | null;
   /** Stromgestehungskosten in ct/kWh. */

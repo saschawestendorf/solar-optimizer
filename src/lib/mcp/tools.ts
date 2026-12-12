@@ -69,10 +69,9 @@ function summary(s: Scenario, ev: ReturnType<typeof evaluate>) {
     autarkieProzent: pct(first.autarky),
     investitionEuro: Object.fromEntries(Object.entries(econ.capex).map(([k, v]) => [k, r(v)])),
     wirtschaftlichkeit: {
+      roiProJahrProzent: pct(econ.irr),
       roiGesamtProzent: pct(econ.roi),
-      roiProJahrProzent: pct(econ.roiPerYear),
       kapitalwertEuro: r(econ.npv),
-      internerZinsfussProzent: pct(econ.irr),
       amortisationJahre: econ.payback === null ? null : r(econ.payback, 1),
       stromgestehungskostenCtKwh: econ.lcoe === null ? null : r(econ.lcoe, 2),
       stromkostenOhneAnlageJahr1Euro: r(econ.baselineCostYear1),
@@ -223,12 +222,16 @@ export const TOOLS: ToolDef<Ctx>[] = [
   {
     name: "optimize_scenario",
     title: "Auslegung optimieren",
-    description: `Durchsucht Modulzahl, Speichergröße und Zahl der Windanlagen nach dem besten Zielwert (roi, npv oder irr). Ohne Angaben gelten die Bereiche aus dem Szenario. Höchstens ${MAX_COMBINATIONS} Kombinationen je Aufruf. Liefert die zehn besten Varianten.`,
+    description: `Durchsucht Modulzahl, Speichergröße und Zahl der Windanlagen nach dem besten Zielwert: roi (ROI pro Jahr = interner Zinsfuß; irr ist gleichbedeutend), npv (Kapitalwert), autarky (höchste Autarkie, bei Gleichstand günstigste Anlage), selfConsumption (höchster Eigenverbrauch, nur mit minAutarky sinnvoll) oder minCapex (geringste Investition, z. B. mit minAutarky 70). constraints begrenzt die Suche: minAutarky und minSelfConsumption in Prozent, maxCapex in Euro, 0 = aus. Ohne Angaben gelten die Bereiche aus dem Szenario. Höchstens ${MAX_COMBINATIONS} Kombinationen je Aufruf. Liefert die zehn besten Varianten.`,
     inputSchema: {
       type: "object",
       properties: {
         ...idSchema,
-        objective: { type: "string", enum: ["roi", "npv", "irr"] },
+        objective: { type: "string", enum: ["roi", "npv", "irr", "autarky", "selfConsumption", "minCapex"] },
+        constraints: {
+          type: "object",
+          properties: { minAutarky: { type: "number" }, minSelfConsumption: { type: "number" }, maxCapex: { type: "number" } },
+        },
         panels: rangeSchema,
         battery: rangeSchema,
         wind: { type: "object", properties: { min: { type: "integer" }, max: { type: "integer" } } },
@@ -242,6 +245,7 @@ export const TOOLS: ToolDef<Ctx>[] = [
         deepMerge(scenario, {
           optimizer: {
             ...(a.objective ? { objective: a.objective } : {}),
+            ...(a.constraints && typeof a.constraints === "object" ? { constraints: a.constraints } : {}),
             ...(a.panels ? { panels: a.panels } : {}),
             ...(a.battery ? { battery: a.battery } : {}),
             ...(a.wind ? { wind: a.wind } : {}),
@@ -256,7 +260,7 @@ export const TOOLS: ToolDef<Ctx>[] = [
       }
       const weather = await weatherFor(s);
       const result = optimize(prepare(s, weather), s);
-      if (!result.best) throw new ToolError("Keine bewertbare Variante gefunden (Investition 0 oder Zielwert nicht berechenbar)");
+      if (!result.best) throw new ToolError("Keine Variante erfüllt die Bedingungen. Bereiche erweitern oder constraints lockern.");
       if (a.apply === true) {
         const best = result.best.sizes;
         const applied = parseScenario(deepMerge(scenario, { pv: { panels: best.panels }, battery: { kwh: best.batteryKwh }, wind: { count: best.windCount } }));
@@ -264,6 +268,8 @@ export const TOOLS: ToolDef<Ctx>[] = [
       }
       return {
         ziel: result.objective,
+        bedingungen: s.optimizer.constraints,
+        erfuellen: result.feasibleCount,
         geprueft: result.evaluated,
         dauerMs: result.durationMs,
         uebernommen: a.apply === true,
@@ -271,9 +277,9 @@ export const TOOLS: ToolDef<Ctx>[] = [
           module: c.sizes.panels,
           speicherKwh: c.sizes.batteryKwh,
           windanlagen: c.sizes.windCount,
-          roiProzent: pct(c.roi),
+          roiProJahrProzent: pct(c.irr),
+          roiGesamtProzent: pct(c.roi),
           kapitalwertEuro: r(c.npv),
-          internerZinsfussProzent: pct(c.irr),
           amortisationJahre: c.payback === null ? null : r(c.payback, 1),
           investitionEuro: r(c.capex),
           autarkieProzent: pct(c.autarky),

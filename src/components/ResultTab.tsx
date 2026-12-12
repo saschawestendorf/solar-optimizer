@@ -47,13 +47,13 @@ export function ResultTab({ s, prepared, result }: { s: Scenario; prepared: Prep
       <div className="grid gap-3 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,3fr)]">
         <Stat
           big
-          label={`ROI über ${s.life.horizon} Jahre`}
-          value={pct(econ.roi)}
-          sub={`${pct(econ.roiPerYear, 1)} pro Jahr · Überschuss ${euro(econ.rows.at(-1)?.cumulative)} auf ${euro(econ.capex.total)} Investition`}
+          label="ROI pro Jahr"
+          value={pct(econ.irr, 1)}
+          sub={`So verzinst sich das eingesetzte Geld jedes Jahr (interner Zinsfuß), vergleichbar mit einer Geldanlage. Gesamt: ${euro(econ.rows.at(-1)?.cumulative)} Überschuss nach ${s.life.horizon} Jahren auf ${euro(econ.capex.total)} Investition = ${pct(econ.roi)}.`}
         />
         <Grid>
           <Stat label="Kapitalwert" value={euro(econ.npv)} sub={`bei ${fmt(s.finance.discountRate, 1)} % Kalkulationszins`} />
-          <Stat label="Interner Zinsfuß" value={pct(econ.irr, 1)} />
+          <Stat label={`ROI über ${s.life.horizon} Jahre`} value={pct(econ.roi)} sub="Gesamtüberschuss geteilt durch Investition, nicht annualisiert" />
           <Stat label="Amortisation" value={econ.payback === null ? "nicht erreicht" : `${fmt(econ.payback, 1)} Jahre`} />
           <Stat label="Stromgestehungskosten" value={econ.lcoe === null ? "–" : `${fmt(econ.lcoe, 1)} ct/kWh`} />
           <Stat label="Autarkie" value={pct(first.autarky)} sub="Anteil des Verbrauchs aus eigener Erzeugung" />
