@@ -5,6 +5,10 @@ import { evaluate, prepare, sizesOf } from "../sim/engine";
 import { optimize } from "../sim/optimize";
 import type { Scenario } from "../sim/types";
 import { loadWeather, storedWeather, weatherKey } from "../weather";
+import { applyComponent, APPLICABLE } from "../catalog/apply";
+import { assertPublicUrl, FetchBlocked } from "../catalog/fetch";
+import { addOffer, isAdmin, isCategory, listCatalog, refreshOffers, upsertComponent, validComponent } from "../catalog/store";
+import { CATEGORIES, unitPrice, type CatalogItem } from "../catalog/types";
 import { deepMerge, ToolError, type ToolDef } from "./protocol";
 
 export interface Ctx {
@@ -292,4 +296,169 @@ export const TOOLS: ToolDef<Ctx>[] = [
         wochenendeW: t.weekend,
       })),
   },
+  {
+    name: "search_components",
+    title: "Komponenten suchen",
+    description:
+      "Durchsucht den Komponentenkatalog (PV-Module, Wechselrichter, Speicher, Kleinwindanlagen, Zubehör) mit Datenblattwerten und Preisen. " +
+      "Preise stammen von Shop-Produktseiten, die der Preisbot täglich liest (quelle 'shop'), sonst aus der Recherche (quelle 'richtwert'). " +
+      "Sortierung nach Preis je Leistungseinheit (€/Wp, €/kW, €/kWh) ist voreingestellt.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        category: { type: "string", enum: [...CATEGORIES], description: "module, inverter, battery, wind oder other" },
+        query: { type: "string", description: "Freitext in Hersteller und Modell" },
+        maxPrice: { type: "number", description: "Höchstpreis je Stück in Euro" },
+        sort: { type: "string", enum: ["unitPrice", "price", "name"], description: "Standard unitPrice" },
+        limit: { type: "integer", minimum: 1, maximum: 100, description: "Standard 25" },
+      },
+    },
+    annotations: { readOnlyHint: true },
+    run: async (a) => {
+      let items = await listCatalog(isCategory(a.category) ? { category: a.category } : {});
+      const q = typeof a.query === "string" ? a.query.toLowerCase().split(/\s+/).filter(Boolean) : [];
+      if (q.length) items = items.filter((i) => q.every((w) => `${i.manufacturer} ${i.model}`.toLowerCase().includes(w)));
+      if (typeof a.maxPrice === "number") items = items.filter((i) => i.price && i.price.value <= (a.maxPrice as number));
+      const sort = a.sort === "price" || a.sort === "name" ? a.sort : "unitPrice";
+      const key = (i: CatalogItem) =>
+        sort === "name" ? 0 : sort === "price" ? (i.price?.value ?? Infinity) : (unitPrice(i, i.price?.value)?.value ?? Infinity);
+      items.sort((x, y) => key(x) - key(y) || `${x.manufacturer} ${x.model}`.localeCompare(`${y.manufacturer} ${y.model}`));
+      const limit = typeof a.limit === "number" ? Math.min(100, Math.max(1, Math.round(a.limit))) : 25;
+      return {
+        treffer: items.length,
+        komponenten: items.slice(0, limit).map(componentSummary),
+      };
+    },
+  },
+  {
+    name: "get_component",
+    title: "Komponente lesen",
+    description: "Liefert eine Komponente mit allen Datenblattwerten, Richtwert und allen Shop-Angeboten (Preis, Lieferbarkeit, letzter Abruf, Link).",
+    inputSchema: { type: "object", properties: { id: { type: "string", description: "Komponenten-ID aus search_components" } }, required: ["id"] },
+    annotations: { readOnlyHint: true },
+    run: async (a) => {
+      const item = await loadComponent(a.id);
+      return { ...componentSummary(item), datenblatt: item.datasheetUrl, richtwert: item.priceRef, richtwertStand: item.priceRefDate, hinweis: item.notes, angebote: item.offers };
+    },
+  },
+  {
+    name: "apply_component",
+    title: "Komponente ins Szenario übernehmen",
+    description:
+      "Überträgt Datenblattwerte und Preis einer Komponente in ein gespeichertes Szenario. Modul: Leistung, Temperaturkoeffizient, NOCT, Alterung, Preis je Modul plus mountingPerPanel. " +
+      "Wechselrichter: feste Nennleistung, Wirkungsgradkurve auf den Datenblatt-Höchstwert skaliert, Preis als Grundpreis. " +
+      "Speicher: nutzbare Kapazität, Leistung, Wirkungsgrade, Preis je kWh. Kleinwind: Name, Kennlinie, Preis je Anlage. Liefert die Liste der Änderungen.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        scenarioId: { type: "string", description: "Szenario-ID aus list_scenarios" },
+        componentId: { type: "string", description: "Komponenten-ID aus search_components" },
+        mountingPerPanel: { type: "number", minimum: 0, description: "Nur Module: Unterkonstruktion und Montage je Modul in Euro" },
+        price: { type: "number", minimum: 0, description: "Optional: eigener Preis statt Katalogpreis, z. B. aus einem Angebot" },
+      },
+      required: ["scenarioId", "componentId"],
+    },
+    run: async (a, ctx) => {
+      const item = await loadComponent(a.componentId);
+      if (!APPLICABLE.has(item.category)) throw new ToolError("Zubehör lässt sich nicht direkt übernehmen; Preis bei Bedarf über update_scenario in costs eintragen.");
+      const { id, scenario } = await loadScenario(ctx, a.scenarioId);
+      const { scenario: next, changes } = applyComponent(scenario, item, {
+        mountingPerPanel: typeof a.mountingPerPanel === "number" ? a.mountingPerPanel : undefined,
+        price: typeof a.price === "number" && a.price > 0 ? a.price : undefined,
+      });
+      const s = parseScenario(next);
+      await db()`update scenarios set data = ${db().json(s as never)}, updated_at = now() where id = ${id} and user_id = ${ctx.user.id}`;
+      return { id, komponente: `${item.manufacturer} ${item.model}`, aenderungen: changes, gespeichert: true };
+    },
+  },
+  {
+    name: "catalog_upsert_component",
+    title: "Katalog: Komponente pflegen (Admin)",
+    description:
+      "Nur Administratoren: legt eine Komponente an oder ändert sie (Schlüssel: category + manufacturer + model). specs enthält Datenblattwerte, " +
+      "z. B. Modul {wp, efficiencyPct, tempCoeffPmaxPctPerK, nmotC, annualDegradationPct}, Wechselrichter {acKw, maxPvKw, maxEfficiencyPct, hybrid}, " +
+      "Speicher {usableKwh, maxChargeKw, maxDischargeKw, roundTripEffPct}, Wind {ratedW, powerCurve: [[m/s, W], ...]}.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        category: { type: "string", enum: [...CATEGORIES] },
+        manufacturer: { type: "string" },
+        model: { type: "string" },
+        specs: { type: "object" },
+        datasheetUrl: { type: "string" },
+        priceRef: { type: "number", description: "Richtwert in Euro je Stück" },
+        notes: { type: "string" },
+      },
+      required: ["category", "manufacturer", "model"],
+    },
+    run: async (a, ctx) => {
+      requireAdmin(ctx);
+      const c = validComponent(a);
+      if (typeof c === "string") throw new ToolError(c);
+      return { id: await upsertComponent(c, "admin") };
+    },
+  },
+  {
+    name: "catalog_add_offer",
+    title: "Katalog: Shop-Angebot hinzufügen (Admin)",
+    description:
+      "Nur Administratoren: hinterlegt eine Shop-Produktseite für eine Komponente und liest den Preis sofort. Die Seite muss einen maschinenlesbaren Preis haben (schema.org JSON-LD, Microdata oder Open Graph) und die robots.txt muss den Abruf erlauben.",
+    inputSchema: {
+      type: "object",
+      properties: { componentId: { type: "string" }, url: { type: "string" }, shop: { type: "string", description: "Anzeigename des Shops" } },
+      required: ["componentId", "url"],
+    },
+    run: async (a, ctx) => {
+      requireAdmin(ctx);
+      const item = await loadComponent(a.componentId);
+      if (typeof a.url !== "string") throw new ToolError("URL fehlt");
+      try {
+        await assertPublicUrl(a.url);
+      } catch (e) {
+        throw new ToolError(e instanceof FetchBlocked ? e.message : "Ungültige URL");
+      }
+      const res = await addOffer(item.id, a.url, typeof a.shop === "string" ? a.shop : null);
+      return { angebotId: res.id, ...res.check };
+    },
+  },
+  {
+    name: "catalog_refresh_prices",
+    title: "Katalog: Preise neu lesen (Admin)",
+    description: "Nur Administratoren: liest die Shop-Preise neu. Mit componentId sofort alle Angebote dieser Komponente, sonst alle, die älter als 20 Stunden sind.",
+    inputSchema: { type: "object", properties: { componentId: { type: "string" } } },
+    run: async (a, ctx) => {
+      requireAdmin(ctx);
+      if (a.componentId !== undefined) {
+        const item = await loadComponent(a.componentId);
+        return refreshOffers({ componentId: item.id, maxAgeHours: 0 });
+      }
+      return refreshOffers();
+    },
+  },
 ];
+
+function requireAdmin(ctx: Ctx) {
+  if (!isAdmin(ctx.user.email)) throw new ToolError("Nur für Administratoren (ADMIN_EMAILS).");
+}
+
+async function loadComponent(id: unknown): Promise<CatalogItem> {
+  if (typeof id !== "string" || !UUID.test(id)) throw new ToolError("Ungültige Komponenten-ID. search_components liefert die IDs.");
+  const [item] = await listCatalog({ id });
+  if (!item) throw new ToolError("Komponente nicht gefunden");
+  return item;
+}
+
+function componentSummary(i: CatalogItem) {
+  const up = unitPrice(i, i.price?.value);
+  return {
+    id: i.id,
+    kategorie: i.category,
+    hersteller: i.manufacturer,
+    modell: i.model,
+    daten: i.specs,
+    preisEuro: i.price?.value ?? null,
+    preisQuelle: i.price ? (i.price.source === "shop" ? `shop: ${i.price.shop}` : "richtwert") : null,
+    preisStand: i.price?.date ?? null,
+    preisJeEinheit: up ? `${r(up.value, up.unit === "€/Wp" ? 3 : 0)} ${up.unit}` : null,
+  };
+}

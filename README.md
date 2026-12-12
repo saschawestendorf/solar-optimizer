@@ -93,5 +93,26 @@ claude mcp add --transport http solar-optimizer https://<domain>/api/mcp --heade
 
 Werkzeuge: `list_scenarios`, `get_scenario`, `get_default_scenario`, `create_scenario`, `update_scenario`,
 `delete_scenario`, `load_weather`, `evaluate_scenario`, `optimize_scenario` (höchstens 5000 Kombinationen),
-`list_appliance_templates`. Änderungen werden tief in das Szenario gemischt; Listen werden ersetzt.
+`list_appliance_templates`, `search_components`, `get_component`, `apply_component`; für Administratoren zusätzlich
+`catalog_upsert_component`, `catalog_add_offer`, `catalog_refresh_prices`. Änderungen werden tief in das Szenario gemischt; Listen werden ersetzt.
 Tokens werden nur als SHA-256-Hash gespeichert und lassen sich im Konto widerrufen.
+
+## Komponentenkatalog und Preisbot
+
+Reiter „Komponenten“: Module, Wechselrichter, Speicher, Kleinwindanlagen und Zubehör mit Datenblattwerten,
+Preis und Preis je Leistung (€/Wp, €/kW, €/kWh). „Übernehmen“ schreibt Datenblattwerte und Preis ins Szenario
+und zeigt vorher jede Änderung.
+
+- Grundausstattung: `src/lib/catalog/seed.json`, wird bei jedem Start eingespielt. Einträge, die ein Admin
+  geändert hat, bleiben unberührt; neue Shop-Links kommen dazu.
+- Preise: Der Preisbot (`SolarOptimizerPreisbot`, Infoseite `/preisbot`) liest alle 6 Stunden die hinterlegten
+  Produktseiten, die älter als 20 Stunden sind. Er nimmt nur maschinenlesbare Preise (schema.org JSON-LD,
+  Microdata, Open Graph), beachtet die robots.txt samt Crawl-delay, wartet je Shop mindestens 3 Sekunden
+  und ruft keine internen Adressen auf. Marktplätze und Preisvergleicher sind nicht hinterlegt, deren
+  Bedingungen verbieten automatisches Auslesen.
+- Ein Shop-Preis gilt 14 Tage als aktuell, danach zeigt der Katalog wieder den Richtwert aus der Recherche.
+- Pflege: Konten in `ADMIN_EMAILS` sehen im Katalog Felder zum Hinzufügen und Entfernen von Shop-Seiten und
+  können Preise sofort neu lesen lassen (auch per MCP).
+- Externer Zeitplan (optional): `POST /api/catalog/refresh` mit `Authorization: Bearer $CATALOG_CRON_SECRET`.
+  `CATALOG_REFRESH=off` schaltet den eingebauten Zeitplan ab.
+
