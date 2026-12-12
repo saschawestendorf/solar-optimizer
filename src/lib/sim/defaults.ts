@@ -215,7 +215,9 @@ export function defaultScenario(): Scenario {
     },
     prices: { grid: 33, gridEscalation: 2, feedIn: 7.8, feedInYears: 20, feedInAfter: 4 },
     costs: {
-      panel: 185,
+      panel: 85,
+      mountingMaterial: 50,
+      mountingLabor: 50,
       pvFixed: 2500,
       inverterFixed: 600,
       inverterPerKw: 110,
@@ -280,6 +282,12 @@ export function normalizeScenario(input: unknown): Scenario {
   const base = defaultScenario();
   const s = merge(base, input);
   s.version = 1;
+  // Ältere Szenarien hatten einen Modulpreis inklusive Montage: Montage dort mit 0 ansetzen, damit die Summe gleich bleibt.
+  const oldCosts = isPlain(input) && isPlain((input as { costs?: unknown }).costs) ? ((input as { costs: Record<string, unknown> }).costs) : null;
+  if (oldCosts && "panel" in oldCosts && !("mountingMaterial" in oldCosts) && !("mountingLabor" in oldCosts)) {
+    s.costs.mountingMaterial = 0;
+    s.costs.mountingLabor = 0;
+  }
   s.heatPump.heatLoad = curve(s.heatPump.heatLoad, base.heatPump.heatLoad);
   s.heatPump.cop = curve(s.heatPump.cop, base.heatPump.cop);
   s.pv.lowLight = curve(s.pv.lowLight, base.pv.lowLight);

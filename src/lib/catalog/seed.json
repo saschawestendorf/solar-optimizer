@@ -1,0 +1,1536 @@
+[
+ {
+  "category": "module",
+  "manufacturer": "AIKO",
+  "model": "Neostar G4 AIKO-A495-MCE54Db 495 Wp (Glas-Glas, Fullblack)",
+  "specs": {
+   "wp": 495,
+   "efficiencyPct": 24.8,
+   "cellType": "BC",
+   "glassGlass": true,
+   "lengthMm": 1762,
+   "widthMm": 1134,
+   "weightKg": 24.2,
+   "tempCoeffPmaxPctPerK": -0.26,
+   "firstYearDegradationPct": 1,
+   "annualDegradationPct": 0.35,
+   "productWarrantyYears": 30,
+   "performanceWarrantyYears": 30,
+   "performanceWarrantyEndPct": 88.85
+  },
+  "datasheetUrl": "https://aikosolar.com/en/products/neostar-g4-54db-dual-glass/",
+  "priceRef": 130.95,
+  "priceRefDate": "2026-12-12",
+  "notes": "ABC (All Back Contact) n-Typ. Bifazialität widersprüchlich (P4A-Tabelle nennt BNPI 520 W, Tepto 'Bifacial: Nein') -> weggelassen. Specs aus Datenblatt-Tabelle auf Photovoltaik4all. Preise inkl. 0 % MwSt. Tepto listet das Modul ohne Preis (Vorbestellung). | JSON-LD-Preis bestätigt: Photovoltaik4all, Basic Solar | Photovoltaik4all: ausverkauft | Basic Solar: Rückstand/BackOrder",
+  "offers": [
+   {
+    "shop": "Photovoltaik4all",
+    "url": "https://www.photovoltaik4all.de/pv4all-netz/solarmodule/aiko-solar/aiko-neostar-g4-a495-mce54db-fullblack"
+   }
+  ]
+ },
+ {
+  "category": "module",
+  "manufacturer": "AIKO",
+  "model": "Neostar 3P AIKO-A495-MCE54Mw 495 Wp (Glas-Folie, Black Frame)",
+  "specs": {
+   "wp": 495,
+   "efficiencyPct": 24.8,
+   "cellType": "BC",
+   "glassGlass": false,
+   "lengthMm": 1762,
+   "widthMm": 1134,
+   "weightKg": 20.6,
+   "tempCoeffPmaxPctPerK": -0.26,
+   "productWarrantyYears": 15,
+   "performanceWarrantyYears": 30,
+   "performanceWarrantyEndPct": 88.85
+  },
+  "datasheetUrl": "https://aikosolar.com/en/products/neostar-3p54-mono-glass/",
+  "priceRef": 119,
+  "priceRefDate": "2026-12-12",
+  "notes": "ABC n-Typ, 3,2 mm Einzelglas + Rückseitenfolie. Nur ein Angebot (ausverkauft); Basic Solar führt die 490-W-Klasse (A490-MCE54Mw) für 96,90 €. | JSON-LD-Preis bestätigt: Photovoltaik4all",
+  "offers": [
+   {
+    "shop": "Photovoltaik4all",
+    "url": "https://www.photovoltaik4all.de/pv4all-netz/solarmodule/aiko-solar/aiko-neostar-3p-a495-mce54mw-black-frame"
+   }
+  ]
+ },
+ {
+  "category": "module",
+  "manufacturer": "AIKO",
+  "model": "Neostar 2P+ AIKO-A485-GRH48Dw 485 Wp (Glas-Glas, Black Frame)",
+  "specs": {
+   "wp": 485,
+   "efficiencyPct": 24.3,
+   "cellType": "BC",
+   "glassGlass": true,
+   "lengthMm": 1762,
+   "widthMm": 1134,
+   "weightKg": 24.1,
+   "tempCoeffPmaxPctPerK": -0.26,
+   "firstYearDegradationPct": 1,
+   "annualDegradationPct": 0.35,
+   "productWarrantyYears": 15,
+   "performanceWarrantyYears": 30,
+   "performanceWarrantyEndPct": 88.85
+  },
+  "datasheetUrl": "https://aikosolar.com/en/products/discontinued/#point-module",
+  "priceRef": 94,
+  "priceRefDate": "2026-12-12",
+  "notes": "Auslaufserie: Neostar 2P steht nicht mehr in AIKOs aktueller Produktliste. Datenblatt-Datei heißt 'Monofacial', Tabelle nennt aber Bifazialität 80 % -> bifacial weggelassen. NOCT 45 °C. | JSON-LD-Preis bestätigt: Photovoltaik4all | Photovoltaik4all: ausverkauft",
+  "offers": [
+   {
+    "shop": "Photovoltaik4all",
+    "url": "https://www.photovoltaik4all.de/aiko-neostar-2p-a485-grh54dw-black-frame"
+   }
+  ]
+ },
+ {
+  "category": "module",
+  "manufacturer": "LONGi",
+  "model": "Hi-MO X10 Scientist LR7-54HVD-485M 485 Wp (Glas-Glas, Black Frame)",
+  "specs": {
+   "wp": 485,
+   "efficiencyPct": 23.8,
+   "cellType": "BC",
+   "bifacial": true,
+   "glassGlass": true,
+   "lengthMm": 1800,
+   "widthMm": 1134,
+   "weightKg": 23.5,
+   "tempCoeffPmaxPctPerK": -0.26,
+   "firstYearDegradationPct": 1,
+   "annualDegradationPct": 0.35,
+   "productWarrantyYears": 15,
+   "performanceWarrantyYears": 30,
+   "performanceWarrantyEndPct": 88.85
+  },
+  "datasheetUrl": "https://www.longi.com/en/products/modules/hi-mo-x10-scientist/",
+  "priceRef": 96.95,
+  "priceRefDate": "2026-12-12",
+  "notes": "HPBC 2.0, 0BB, Bifazialität 70±5 %. Werte aus LONGi-Datenblatt LR7-54HVD 465~495M (20250911 BGV01, gehostet bei Tepto: https://www.tepto.de/docs/483561-Longi-LR7-54HVD-465-495M-Datenblatt-EN.pdf). Datenblatt nennt 'first year <1 %'. NOCT 45 °C. | JSON-LD-Preis bestätigt: Photovoltaik4all, Basic Solar | Photovoltaik4all: ausverkauft | Basic Solar: Rückstand/BackOrder",
+  "offers": [
+   {
+    "shop": "Photovoltaik4all",
+    "url": "https://www.photovoltaik4all.de/longi-hi-mo-x10-scientist-lr7-54hvd-485m-485wp-dg-bfr"
+   }
+  ]
+ },
+ {
+  "category": "module",
+  "manufacturer": "LONGi",
+  "model": "Hi-MO 6 Scientist LR5-54HTB-440M 440 Wp (Glas-Folie, Fullblack)",
+  "specs": {
+   "wp": 440,
+   "efficiencyPct": 22.5,
+   "glassGlass": false,
+   "lengthMm": 1722,
+   "widthMm": 1134,
+   "weightKg": 20.8,
+   "tempCoeffPmaxPctPerK": -0.29,
+   "firstYearDegradationPct": 1.5,
+   "annualDegradationPct": 0.4,
+   "productWarrantyYears": 25,
+   "performanceWarrantyYears": 25,
+   "performanceWarrantyEndPct": 88.9
+  },
+  "datasheetUrl": "https://www.longi.com/en/products/modules/hi-mo-6/",
+  "priceRef": 99,
+  "priceRefDate": "2026-12-12",
+  "notes": "Vorgängergeneration, kaum noch lieferbar. Werte aus LONGi-Datenblatt 20230926V19 (auf Photovoltaik4all verlinkt). Zelltyp im Datenblatt nicht genannt -> weggelassen. NOCT 45 °C. | JSON-LD-Preis bestätigt: Photovoltaik4all | Photovoltaik4all: ausverkauft",
+  "offers": [
+   {
+    "shop": "Photovoltaik4all",
+    "url": "https://www.photovoltaik4all.de/solarmodule/longi-hi-mo-6-scientist-lr5-54htb-440m-440wp-fullblack"
+   }
+  ]
+ },
+ {
+  "category": "module",
+  "manufacturer": "JA Solar",
+  "model": "JAM54D40-470/LR 470 Wp (Glas-Glas, Black Frame)",
+  "specs": {
+   "wp": 470,
+   "efficiencyPct": 23.5,
+   "cellType": "TOPCon",
+   "bifacial": false,
+   "glassGlass": true,
+   "lengthMm": 1762,
+   "widthMm": 1134,
+   "weightKg": 22,
+   "tempCoeffPmaxPctPerK": -0.29,
+   "firstYearDegradationPct": 1,
+   "annualDegradationPct": 0.4,
+   "performanceWarrantyYears": 30,
+   "performanceWarrantyEndPct": 87.4
+  },
+  "datasheetUrl": "https://www.jasolar.eu/",
+  "priceRef": 83,
+  "priceRefDate": "2026-12-12",
+  "notes": "n-Typ Bycium+ (Tepto: TOPCon). Degradation/87,4 % aus JA-Global-Datenblatt (Global-EN-20250715C, lokalisierte Fassung). Produktgarantie widersprüchlich (Datenblatt 15 J., Shops 25 J.) -> weggelassen. NOCT 45 °C. | JSON-LD-Preis bestätigt: Photovoltaik4all | Photovoltaik4all: ausverkauft | Tepto: Preis sichtbar auf Seite, JSON-LD weicht ab (z. B. Palettenpreis) | Tepto: Staffelpreis ab 6 Stk. (Mindestabnahme 6); ab Palette günstiger (Palette 76,99 €); OutOfStock",
+  "offers": [
+   {
+    "shop": "Photovoltaik4all",
+    "url": "https://www.photovoltaik4all.de/pv4all-netz/solarmodule/ja-solar-jam54d40-470-lr-470-wp-bfr-glas-glas"
+   },
+   {
+    "shop": "Tepto",
+    "url": "https://www.tepto.de/JA-Solar-470Wp-JAM54D40-LR-Glas-Glas-Blackframe"
+   }
+  ]
+ },
+ {
+  "category": "module",
+  "manufacturer": "JA Solar",
+  "model": "JAM54D41-455/LB 455 Wp (bifazial, Glas-Glas, Fullblack)",
+  "specs": {
+   "wp": 455,
+   "efficiencyPct": 22.8,
+   "cellType": "TOPCon",
+   "bifacial": true,
+   "glassGlass": true,
+   "lengthMm": 1762,
+   "widthMm": 1134,
+   "performanceWarrantyYears": 30
+  },
+  "datasheetUrl": "https://www.jasolar.eu/",
+  "priceRef": 69.99,
+  "priceRefDate": "2026-12-12",
+  "notes": "Specs aus Tepto-Eigenschaftstabelle (kein Datenblatt geprüft). Gewicht, TK und Degradation nicht bestätigt. | Tepto: Preis sichtbar auf Seite, JSON-LD weicht ab (z. B. Palettenpreis) | Tepto: Staffelpreis ab 6 Stk. (Mindestabnahme 6); ab Palette günstiger (Palette 68,90 €)",
+  "offers": [
+   {
+    "shop": "Tepto",
+    "url": "https://www.tepto.de/JA-Solar-455Wp-JAM54D41-LB-Bifazial-Glas-Glas-Fullblack"
+   }
+  ]
+ },
+ {
+  "category": "module",
+  "manufacturer": "Jinko Solar",
+  "model": "Tiger Neo 3.0 JKM470N-48QL6-DB 470 Wp (Glas-Glas, Fullblack, monofazial)",
+  "specs": {
+   "wp": 470,
+   "efficiencyPct": 23.52,
+   "cellType": "TOPCon",
+   "bifacial": false,
+   "glassGlass": true,
+   "lengthMm": 1762,
+   "widthMm": 1134,
+   "weightKg": 24.4,
+   "tempCoeffPmaxPctPerK": -0.26,
+   "firstYearDegradationPct": 1,
+   "annualDegradationPct": 0.35,
+   "performanceWarrantyYears": 30
+  },
+  "datasheetUrl": "https://www.jinkosolar.com/en/site/tigerneo",
+  "priceRef": 82.45,
+  "priceRefDate": "2026-12-12",
+  "notes": "Jinko-DE-Datenblatt (bei Basic Solar) bestätigt 'All Black monofaziales Modul mit Doppelglas', N-Typ TOPCon. Zahlenwerte aus P4A-Tabelle. Produktgarantie dort 25 J., nicht im Datenblatt verifiziert -> weggelassen. | JSON-LD-Preis bestätigt: Photovoltaik4all, Basic Solar | Photovoltaik4all: ausverkauft | Basic Solar: auf Lager",
+  "offers": [
+   {
+    "shop": "Photovoltaik4all",
+    "url": "https://www.photovoltaik4all.de/pv4all-netz/solarmodule/jinko-solar/jinko-tiger-neo-3-jkm470n-48ql6-db-470wp-fb-dg"
+   }
+  ]
+ },
+ {
+  "category": "module",
+  "manufacturer": "Jinko Solar",
+  "model": "Tiger Neo 3.0 JKM465N-48QL6-BDV 465 Wp (bifazial, Glas-Glas, transparent)",
+  "specs": {
+   "wp": 465,
+   "efficiencyPct": 23.27,
+   "cellType": "TOPCon",
+   "bifacial": true,
+   "glassGlass": true,
+   "lengthMm": 1762,
+   "widthMm": 1134,
+   "weightKg": 24.4,
+   "tempCoeffPmaxPctPerK": -0.26,
+   "firstYearDegradationPct": 1,
+   "annualDegradationPct": 0.35,
+   "productWarrantyYears": 15,
+   "performanceWarrantyYears": 30,
+   "performanceWarrantyEndPct": 88.85
+  },
+  "datasheetUrl": "https://basic-solar.de/wp-content/uploads/2026/11/jinko-solar-465-wp-jkm465n-48ql6-bdv-datenblatt-basic-solar.pdf",
+  "priceRef": 74.95,
+  "priceRefDate": "2026-12-12",
+  "notes": "Glas-Glas-Bifazial-Option. Werte aus Jinko-Datenblatt JKM460-485N-48QL6-BDV-F2-EU (Bifazialität 85±5 %, BNPI 518 W), PDF vom Händler gehostet. Hinweis: P4A-Seite zeigt fälschlich die 470-W-Tabelle. | JSON-LD-Preis bestätigt: Photovoltaik4all, Basic Solar | Photovoltaik4all: ausverkauft | Basic Solar: auf Lager",
+  "offers": [
+   {
+    "shop": "Photovoltaik4all",
+    "url": "https://www.photovoltaik4all.de/pv4all-netz/solarmodule/jinko-solar/jinko-tiger-neo-3-jkm465n-48ql6-bdv-465wp-transparent-dg"
+   }
+  ]
+ },
+ {
+  "category": "module",
+  "manufacturer": "Trina Solar",
+  "model": "Vertex S+ G3 TSM-480NEG9RP.28Z 480 Wp (Glas-Glas, Black Frame)",
+  "specs": {
+   "wp": 480,
+   "efficiencyPct": 24,
+   "cellType": "TOPCon",
+   "glassGlass": true,
+   "lengthMm": 1762,
+   "widthMm": 1134,
+   "weightKg": 21.1,
+   "tempCoeffPmaxPctPerK": -0.26,
+   "firstYearDegradationPct": 1,
+   "annualDegradationPct": 0.35,
+   "productWarrantyYears": 25,
+   "performanceWarrantyYears": 30,
+   "performanceWarrantyEndPct": 88.85
+  },
+  "datasheetUrl": "https://www.trinasolar.com/en-glb/NEG9RP.28Z/",
+  "priceRef": 86.45,
+  "priceRefDate": "2026-12-12",
+  "notes": "i-TOPCon Ultra, 2× 1,6 mm Glas. NOCT 43 °C. Bifazialität nicht angegeben -> weggelassen. | JSON-LD-Preis bestätigt: Photovoltaik4all, Tepto | Photovoltaik4all: ausverkauft | Tepto: Staffelpreis ab 6 Stk. (Mindestabnahme 6); ab Palette günstiger (ab 37 Stk. 80,90 €)",
+  "offers": [
+   {
+    "shop": "Photovoltaik4all",
+    "url": "https://www.photovoltaik4all.de/pv4all-netz/solarmodule/trina-solar/trina-vertex-s-g3-tsm-480neg9rp.28z-480-wp-bfr-doppelglas"
+   },
+   {
+    "shop": "Tepto",
+    "url": "https://www.tepto.de/Trina-480Wp-Vertex-S-G3-NEG9RP.28Z-Glas-Glas"
+   }
+  ]
+ },
+ {
+  "category": "module",
+  "manufacturer": "Trina Solar",
+  "model": "Vertex S+ TSM-450NEG9R.25 450 Wp (Glas-Glas, Fullblack)",
+  "specs": {
+   "wp": 450,
+   "efficiencyPct": 22.5,
+   "bifacial": false,
+   "glassGlass": true,
+   "lengthMm": 1762,
+   "widthMm": 1134,
+   "weightKg": 21,
+   "productWarrantyYears": 25
+  },
+  "datasheetUrl": "https://www.trinasolar.com/eu/NEG9R.25/",
+  "priceRef": 81.99,
+  "priceRefDate": "2026-12-12",
+  "notes": "Specs aus Tepto-Eigenschaftstabelle ('monofazial', N-Typ). Basic Solar führt die 455-W-Klasse für 82,00 €, Photovoltaik4all die 435-W-Klasse für 77,00 €. | JSON-LD-Preis bestätigt: Tepto | Tepto: Staffelpreis ab 6 Stk. (Mindestabnahme 6); ab Palette günstiger (Palette 78,99 €)",
+  "offers": [
+   {
+    "shop": "Tepto",
+    "url": "https://www.tepto.de/Trina-450Wp-Vertex-S-TSM-NEG9R.25-Glas-Glas-Fullblack"
+   }
+  ]
+ },
+ {
+  "category": "module",
+  "manufacturer": "Sunpro",
+  "model": "SPDG480-BC108RL10 480 Wp (bifazial, Glas-Glas, Fullblack)",
+  "specs": {
+   "wp": 480,
+   "efficiencyPct": 23.52,
+   "cellType": "BC",
+   "bifacial": true,
+   "glassGlass": true,
+   "lengthMm": 1800,
+   "widthMm": 1134,
+   "weightKg": 23.5,
+   "tempCoeffPmaxPctPerK": -0.26,
+   "nmotC": 45,
+   "productWarrantyYears": 30,
+   "performanceWarrantyYears": 30,
+   "performanceWarrantyEndPct": 88.85
+  },
+  "datasheetUrl": "https://www.sunpropower.com/",
+  "priceRef": 94,
+  "priceRefDate": "2026-12-12",
+  "notes": "Specs aus Tepto-Datentabelle (Herstellerangaben). Front 2,0 mm / Rückseite 1,6 mm Glas. | JSON-LD-Preis bestätigt: Tepto | Tepto: Staffelpreis ab 6 Stk. (Mindestabnahme 6); ab Palette günstiger (Palette 89,50 €)",
+  "offers": [
+   {
+    "shop": "Tepto",
+    "url": "https://www.tepto.de/Sunpro-480Wp-SPDG480-BC108RL10-Bifazial-Fullblack"
+   }
+  ]
+ },
+ {
+  "category": "inverter",
+  "manufacturer": "Fronius",
+  "model": "Symo GEN24 6.0 Plus SC",
+  "specs": {
+   "acKw": 6,
+   "maxPvKw": 8.6,
+   "phases": 3,
+   "mppts": 2,
+   "maxEfficiencyPct": 98.3,
+   "euroEfficiencyPct": 97.9,
+   "hybrid": true,
+   "backup": "full",
+   "batteryCompatible": "HV: BYD Battery-Box Premium HVS/HVM/HVB, Fronius Reserva",
+   "warrantyYears": 10
+  },
+  "datasheetUrl": "https://www.fronius.com/de/help-center/solar-energie/products/solarwechselrichter/gen24/symo-gen24-plus-sc/symo-gen24-6-0-plus-sc",
+  "priceRef": 2068,
+  "priceRefDate": "2026-12-12",
+  "notes": "Nachfolger des GEN24 Plus (Batterieport ab Werk aktiv). Euro-Wirkungsgrad bei 610 V Nennspannung. Backup: PV Point (3 kVA, 1-ph) oder Full Backup mit externer Umschaltung. Garantie 10 J. nur nach Registrierung (Shopangabe 'bis zu 10 Jahre'). Preis 0 % MwSt. | JSON-LD-Preis bestätigt: Photovoltaik4all",
+  "offers": [
+   {
+    "shop": "Photovoltaik4all",
+    "url": "https://www.photovoltaik4all.de/fronius-symo-gen24-6.0-plus"
+   }
+  ]
+ },
+ {
+  "category": "inverter",
+  "manufacturer": "Fronius",
+  "model": "Symo GEN24 8.0 Plus SC",
+  "specs": {
+   "acKw": 8,
+   "maxPvKw": 11.4,
+   "phases": 3,
+   "mppts": 2,
+   "maxEfficiencyPct": 98.3,
+   "euroEfficiencyPct": 98,
+   "hybrid": true,
+   "backup": "full",
+   "batteryCompatible": "HV: BYD Battery-Box Premium HVS/HVM/HVB, Fronius Reserva",
+   "warrantyYears": 10
+  },
+  "datasheetUrl": "https://www.fronius.com/de/help-center/solar-energie/products/solarwechselrichter/gen24/symo-gen24-plus-sc/symo-gen24-8-0-plus-sc",
+  "priceRef": 2378,
+  "priceRefDate": "2026-12-12",
+  "notes": "Euro-Wirkungsgrad bei 610 V. Backup: PV Point oder Full Backup (ext. Umschaltung). Garantie 10 J. nach Registrierung. Basic Solar führt noch den Vorgänger 'GEN24 8.0 Plus' (ohne SC) für 2.169 € – nicht als Angebot gewertet. Preis 0 % MwSt. | JSON-LD-Preis bestätigt: Photovoltaik4all",
+  "offers": [
+   {
+    "shop": "Photovoltaik4all",
+    "url": "https://www.photovoltaik4all.de/fronius-symo-gen24-8.0-plus"
+   }
+  ]
+ },
+ {
+  "category": "inverter",
+  "manufacturer": "Fronius",
+  "model": "Symo GEN24 10.0 Plus SC",
+  "specs": {
+   "acKw": 10,
+   "maxPvKw": 15,
+   "phases": 3,
+   "mppts": 2,
+   "maxEfficiencyPct": 98.3,
+   "euroEfficiencyPct": 98.1,
+   "hybrid": true,
+   "backup": "full",
+   "batteryCompatible": "HV: BYD Battery-Box Premium HVS/HVM/HVB, Fronius Reserva",
+   "warrantyYears": 10
+  },
+  "datasheetUrl": "https://www.fronius.com/de/help-center/solar-energie/products/solarwechselrichter/gen24/symo-gen24-plus-sc/symo-gen24-10-0-plus-sc",
+  "priceRef": 2448,
+  "priceRefDate": "2026-12-12",
+  "notes": "Euro-Wirkungsgrad bei 610 V. Backup: PV Point (3 kVA) oder Full Backup (ext. Umschaltung, max. 10 s). Garantie 10 J. nach Registrierung. Vorgänger 'GEN24 10 Plus' bei Basic Solar 2.369 € (nicht gewertet). Preis 0 % MwSt. | JSON-LD-Preis bestätigt: Photovoltaik4all",
+  "offers": [
+   {
+    "shop": "Photovoltaik4all",
+    "url": "https://www.photovoltaik4all.de/fronius-symo-gen24-10.0-plus"
+   }
+  ]
+ },
+ {
+  "category": "inverter",
+  "manufacturer": "SMA",
+  "model": "Sunny Tripower 6.0 Smart Energy (STP6.0-3SE-40)",
+  "specs": {
+   "acKw": 6,
+   "maxPvKw": 9,
+   "phases": 3,
+   "mppts": 2,
+   "maxEfficiencyPct": 98.2,
+   "euroEfficiencyPct": 97.5,
+   "hybrid": true,
+   "backup": "full",
+   "batteryCompatible": "HV: SMA Home Storage, BYD Battery-Box Premium HVS/HVM, LG RESU FLEX u. a. (SMA-Kompatibilitätsliste)",
+   "warrantyYears": 10
+  },
+  "datasheetUrl": "https://www.sma.de/produkte/hybrid-wechselrichter/sunny-tripower-smart-energy",
+  "priceRef": 694,
+  "priceRefDate": "2026-12-12",
+  "notes": "Integrierte Ersatzstromfunktion (Offgrid 1~/3~). Garantie 5 J., 10 J. bei Registrierung. Spezifikation aus SMA-Datenblatt STPxx-3SE-40-DS-de-10. priceRef = Mittel der zwei Angebote. Preise 0 % MwSt. | JSON-LD-Preis bestätigt: Photovoltaik4all, Basic Solar",
+  "offers": [
+   {
+    "shop": "Photovoltaik4all",
+    "url": "https://www.photovoltaik4all.de/sma-tripower-smart-energy-6.0"
+   }
+  ]
+ },
+ {
+  "category": "inverter",
+  "manufacturer": "SMA",
+  "model": "Sunny Tripower 8.0 Smart Energy (STP8.0-3SE-40)",
+  "specs": {
+   "acKw": 8,
+   "maxPvKw": 12,
+   "phases": 3,
+   "mppts": 2,
+   "maxEfficiencyPct": 98.2,
+   "euroEfficiencyPct": 97.8,
+   "hybrid": true,
+   "backup": "full",
+   "batteryCompatible": "HV: SMA Home Storage, BYD Battery-Box Premium HVS/HVM, LG RESU FLEX u. a. (SMA-Kompatibilitätsliste)",
+   "warrantyYears": 10
+  },
+  "datasheetUrl": "https://www.sma.de/produkte/hybrid-wechselrichter/sunny-tripower-smart-energy",
+  "priceRef": 999,
+  "priceRefDate": "2026-12-12",
+  "notes": "Garantie 5 J., 10 J. bei Registrierung. Nur ein Shop-Angebot gefunden. Preis 0 % MwSt. | JSON-LD-Preis bestätigt: Basic Solar",
+  "offers": []
+ },
+ {
+  "category": "inverter",
+  "manufacturer": "SMA",
+  "model": "Sunny Tripower 10.0 Smart Energy (STP10.0-3SE-40)",
+  "specs": {
+   "acKw": 10,
+   "maxPvKw": 15,
+   "phases": 3,
+   "mppts": 2,
+   "maxEfficiencyPct": 98.1,
+   "euroEfficiencyPct": 97.5,
+   "hybrid": true,
+   "backup": "full",
+   "batteryCompatible": "HV: SMA Home Storage, BYD Battery-Box Premium HVS/HVM, LG RESU FLEX u. a. (SMA-Kompatibilitätsliste)",
+   "warrantyYears": 10
+  },
+  "datasheetUrl": "https://www.sma.de/produkte/hybrid-wechselrichter/sunny-tripower-smart-energy",
+  "priceRef": 2059,
+  "priceRefDate": "2026-12-12",
+  "notes": "Einziges Angebot ausverkauft und auffällig hoch gegenüber 8.0 (999 €) – priceRef unsicher. Garantie 5 J., 10 J. bei Registrierung. Preis 0 % MwSt. | JSON-LD-Preis bestätigt: Basic Solar",
+  "offers": []
+ },
+ {
+  "category": "inverter",
+  "manufacturer": "Huawei",
+  "model": "SUN2000-10KTL-M1 (High Current Version)",
+  "specs": {
+   "acKw": 10,
+   "maxPvKw": 15,
+   "phases": 3,
+   "mppts": 2,
+   "maxEfficiencyPct": 98.6,
+   "euroEfficiencyPct": 98.1,
+   "hybrid": true,
+   "backup": "partial",
+   "batteryCompatible": "Huawei Smart String ESS 5–30 kWh (LUNA2000)",
+   "warrantyYears": 10
+  },
+  "datasheetUrl": "https://solar.huawei.com/download?p=%2F-%2Fmedia%2FSolarV4%2Fsolar-version2%2Feurope%2Fde%2Fprofessionals%2Fall-products%2Fresidential%2Fsmart-energy-controller%2Fdatasheet%2FSUN2000-3-10KTL-M1_High_Current_Version.pdf",
+  "priceRef": 939,
+  "priceRefDate": "2026-12-12",
+  "notes": "maxPvKw = empfohlene max. PV-Leistung lt. Datenblatt. Backup nur mit Huawei Backup Box-B1 (max. 3,3 kVA). Garantie 10 J. lt. Tepto. Tepto derzeit nicht lieferbar. priceRef = Mittel. Preise 0 % MwSt. | JSON-LD-Preis bestätigt: Tepto, Basic Solar",
+  "offers": [
+   {
+    "shop": "Tepto",
+    "url": "https://www.tepto.de/Huawei-SUN2000-10KTL-M1-Hybrid-Wechselrichter-High-Current-Version"
+   }
+  ]
+ },
+ {
+  "category": "inverter",
+  "manufacturer": "KOSTAL",
+  "model": "PLENTICORE G3 M (8,5 kW, erweiterbar 10/12,5 kW)",
+  "specs": {
+   "acKw": 8.5,
+   "maxPvKw": 12.75,
+   "phases": 3,
+   "mppts": 3,
+   "maxEfficiencyPct": 98.14,
+   "euroEfficiencyPct": 97.49,
+   "hybrid": true,
+   "backup": "full",
+   "batteryCompatible": "HV: BYD Battery-Box HVM/HVS, Dyness Tower/Tower Pro, LG RESU FLEX, Pylontech Force H1/H2/H3, AXITEC AXIstorage Li SV, Varta Wall, ZYC Simpo HV, KOSTAL HELIVOR HV"
+  },
+  "datasheetUrl": "https://www.kostal-solar-electric.com/fileadmin/downloadcenter/kse/DB/PLENTICORE-G3/DB_PLENTICORE-G3_de.pdf",
+  "priceRef": 1716,
+  "priceRefDate": "2026-12-12",
+  "notes": "Batterieeingang und Leistungserweiterung (10/12,5 kW, max. PV 15/18,75 kWp) kostenpflichtig per PlentiCoin freischaltbar. Backup nur mit externer Umschalteinrichtung (KOSTAL BackUp Switch). Wirkungsgrade aus Datenblatt (Spaltenzuordnung S/M/L angenommen). Garantie nicht geprüft. priceRef = Mittel. Preise 0 % MwSt. | JSON-LD-Preis bestätigt: Photovoltaik4all, Basic Solar",
+  "offers": [
+   {
+    "shop": "Photovoltaik4all",
+    "url": "https://www.photovoltaik4all.de/wechselrichter/kostal-plenticore-m-g3/KOS33279"
+   }
+  ]
+ },
+ {
+  "category": "inverter",
+  "manufacturer": "Sungrow",
+  "model": "SH8.0RT-20 (V11)",
+  "specs": {
+   "acKw": 8,
+   "maxPvKw": 12,
+   "phases": 3,
+   "mppts": 2,
+   "maxEfficiencyPct": 98.4,
+   "euroEfficiencyPct": 97.9,
+   "hybrid": true,
+   "backup": "full",
+   "batteryCompatible": "HV 150–600 V: Sungrow SBR; lt. Shop auch kompatible Systeme von Axitec, Pylontech, BYD"
+  },
+  "datasheetUrl": "https://info-support.sungrowpower.com/application/pdf/2023/03/08/DS_20230301_SH5.0_6.0_8.0_10RT-20_Datasheet_V22_EN.pdf",
+  "priceRef": 898,
+  "priceRefDate": "2026-12-12",
+  "notes": "maxPvKw = empfohlene max. PV-Leistung. Dreiphasiger Backup-Ausgang. Inkl. WiNet und 3-Phasen-Zähler lt. Shop. Werte aus SH5.0-10RT-20-Datenblatt (Shop-Download). Garantie nicht geprüft. SH10.0RT-20 bei Basic Solar 889 € (nicht separat aufgenommen). Preis 0 % MwSt. | JSON-LD-Preis bestätigt: Photovoltaik4all",
+  "offers": [
+   {
+    "shop": "Photovoltaik4all",
+    "url": "https://www.photovoltaik4all.de/sungrow-sh8.0rt-20-v11"
+   }
+  ]
+ },
+ {
+  "category": "inverter",
+  "manufacturer": "GoodWe",
+  "model": "GW10K-ET-20 (ET G2)",
+  "specs": {
+   "acKw": 10,
+   "maxPvKw": 16,
+   "phases": 3,
+   "mppts": 3,
+   "maxEfficiencyPct": 98.2,
+   "euroEfficiencyPct": 97.5,
+   "hybrid": true,
+   "backup": "full",
+   "batteryCompatible": "HV Li-Ion 150–720 V (GoodWe-Kompatibilitätsliste, u. a. GoodWe Lynx Home, BYD)"
+  },
+  "datasheetUrl": "https://en.goodwe.com/et-g2",
+  "priceRef": 1249,
+  "priceRefDate": "2026-12-12",
+  "notes": "maxPvKw = max. DC-Eingangsleistung lt. Datenblatt (nicht dauerhaft, 1,6 x Nennleistung). Backup 10 kVA dreiphasig. Garantie nicht geprüft. Preis 0 % MwSt. | JSON-LD-Preis bestätigt: Basic Solar",
+  "offers": []
+ },
+ {
+  "category": "inverter",
+  "manufacturer": "SolarEdge",
+  "model": "Home Hub SE10K-RWB48 (dreiphasig, 48 V)",
+  "specs": {
+   "acKw": 10,
+   "maxPvKw": 15,
+   "phases": 3,
+   "maxEfficiencyPct": 98,
+   "hybrid": true,
+   "backup": "full",
+   "batteryCompatible": "SolarEdge Home Battery 48V BAT-05K48 (1–5 Module)",
+   "warrantyYears": 12
+  },
+  "datasheetUrl": "https://knowledge-center.solaredge.com/sites/kc/files/se-solaredge-home-hub-inverter-three-phase-backup-datasheet-de.pdf",
+  "priceRef": 1648,
+  "priceRefDate": "2026-12-12",
+  "notes": "Benötigt SolarEdge-Leistungsoptimierer je Modul (keine klassischen MPP-Tracker). Ganzhaus-Backup nur mit SolarEdge Backup Interface. Euro-Wirkungsgrad im Datenblatt 97,3/97,6 % ohne eindeutige Modellzuordnung – weggelassen. maxPvKw lt. Shop. Preis 0 % MwSt. | JSON-LD-Preis bestätigt: Photovoltaik4all",
+  "offers": [
+   {
+    "shop": "Photovoltaik4all",
+    "url": "https://www.photovoltaik4all.de/wechselrichter/solaredge-se10k-rwb-hybrid-48v"
+   }
+  ]
+ },
+ {
+  "category": "inverter",
+  "manufacturer": "Deye",
+  "model": "SUN-10K-SG04LP3-EU",
+  "specs": {
+   "acKw": 10,
+   "maxPvKw": 15,
+   "phases": 3,
+   "mppts": 2,
+   "hybrid": true,
+   "backup": "full",
+   "batteryCompatible": "LV 48 V (40–60 V), Li-Ion oder Blei",
+   "warrantyYears": 5
+  },
+  "datasheetUrl": "https://deye.com/product/sun-5-6-8-10-12k-sg04lp3-eu/",
+  "priceRef": null,
+  "priceRefDate": null,
+  "notes": "Niedervolt-Hybrid (48 V), USV-Umschaltung < 4 ms lt. Shop. maxPvKw = max. PV-Eingangsleistung lt. Hersteller (Shop nennt 13 kW). Einziges Endkunden-Angebot (KlimaWorld, ausverkauft) mit 3.200 € unplausibel hoch; B2B-Plattformen (z. B. SolarTraders, JSON-LD 1.281 €, vermutlich netto/B2B) nicht gewertet – daher priceRef null. Garantie 5 J. lt. Shop (Hersteller: 5/10 J. je nach Land). Wirkungsgrad nicht bestätigt. | JSON-LD-Preis bestätigt: KlimaWorld",
+  "offers": [
+   {
+    "shop": "KlimaWorld",
+    "url": "https://www.klimaworld.com/products/deye-hybrid-wechselrichter-sg04lp3-48-v-3-phasig-10-kw"
+   }
+  ]
+ },
+ {
+  "category": "inverter",
+  "manufacturer": "Growatt",
+  "model": "MOD 10KTL3-HU",
+  "specs": {
+   "acKw": 10,
+   "maxPvKw": 20,
+   "phases": 3,
+   "mppts": 3,
+   "maxEfficiencyPct": 98.6,
+   "euroEfficiencyPct": 98.1,
+   "hybrid": true,
+   "backup": "full",
+   "batteryCompatible": "Growatt APX 5.0–30.0P-S2 (HV)",
+   "warrantyYears": 10
+  },
+  "datasheetUrl": "https://en.growatt.com/products/mod-3-15ktl3-hu",
+  "priceRef": 999,
+  "priceRefDate": "2026-12-12",
+  "notes": "Integriertes Backup ohne Backup-Box. maxPvKw lt. Tepto (Datenblatt-Spaltenzuordnung unklar). Wirkungsgrade und Garantie aus Datenblatt MOD 10~15KTL3-HU (Shop-Download). Preis 0 % MwSt. | JSON-LD-Preis bestätigt: Tepto",
+  "offers": [
+   {
+    "shop": "Tepto",
+    "url": "https://www.tepto.de/Growatt-MOD-10KTL3-HU-3-Phasen-Hybridwechselrichter"
+   }
+  ]
+ },
+ {
+  "category": "battery",
+  "manufacturer": "BYD",
+  "model": "Battery-Box Premium HVS+ 7.7 (3 Module + HV-BCU)",
+  "specs": {
+   "usableKwh": 7.68,
+   "chemistry": "LFP",
+   "voltage": "HV",
+   "dodPct": 100,
+   "roundTripEffPct": 95,
+   "modular": "2,56 kWh je Modul, 2–5 Module je Turm (5,12–12,8 kWh), bis 3 Türme parallel (38,4 kWh)",
+   "warrantyYears": 10,
+   "compatibleInverters": "u. a. Fronius, SMA, Kostal Plenticore G3 (Shop-Set Kostal Plenticore G3 + BYD HVS+ bei Photovoltaik4all), KACO; Details BYD-Kompatibilitätsliste"
+  },
+  "datasheetUrl": "https://portal.segen.co.uk/reseller/docs/Datasheet_Battery-Box%20HVSplus_V1.0_SV_250910.pdf",
+  "priceRef": 2731.72,
+  "priceRefDate": "2026-12-12",
+  "notes": "HVS+ (4. Generation), nicht mit alter HVS-Serie kombinierbar. Max. Dauerstrom 25 A (Peak 55 A/15 s) laut Datenblatt; 12,8 kW/Turm nur für 12.8 ausgewiesen. Datenblatt BYD V1.0 (schwed. Fassung, über Distributor Segen). Solarscouts-Lieferumfang: BCU + Module + Sockel; P4A-Set laut Gewichtsangabe Komplett-Turm (inferiert). | JSON-LD-Preis bestätigt: Photovoltaik4all, Solarscouts",
+  "offers": [
+   {
+    "shop": "Photovoltaik4all",
+    "url": "https://www.photovoltaik4all.de/byd-battery-box-hvs-7.7"
+   },
+   {
+    "shop": "Solarscouts",
+    "url": "https://solarscouts.de/byd-hvs-plus-7-7kwh"
+   }
+  ]
+ },
+ {
+  "category": "battery",
+  "manufacturer": "BYD",
+  "model": "Battery-Box Premium HVS+ 10.2 (4 Module + HV-BCU)",
+  "specs": {
+   "usableKwh": 10.24,
+   "chemistry": "LFP",
+   "voltage": "HV",
+   "dodPct": 100,
+   "roundTripEffPct": 95,
+   "modular": "2,56 kWh je Modul, 2–5 Module je Turm (5,12–12,8 kWh), bis 3 Türme parallel (38,4 kWh)",
+   "warrantyYears": 10,
+   "compatibleInverters": "u. a. Fronius, SMA, Kostal Plenticore G3 (Shop-Set Kostal Plenticore G3 + BYD HVS+ bei Photovoltaik4all), KACO; Details BYD-Kompatibilitätsliste"
+  },
+  "datasheetUrl": "https://portal.segen.co.uk/reseller/docs/Datasheet_Battery-Box%20HVSplus_V1.0_SV_250910.pdf",
+  "priceRef": 3474.07,
+  "priceRefDate": "2026-12-12",
+  "notes": "HVS+ (4. Generation), nicht mit alter HVS-Serie kombinierbar. Max. Dauerstrom 25 A (Peak 55 A/15 s) laut Datenblatt; 12,8 kW/Turm nur für 12.8 ausgewiesen. Datenblatt BYD V1.0 (schwed. Fassung, über Distributor Segen). Solarscouts-Lieferumfang: BCU + Module + Sockel; P4A-Set laut Gewichtsangabe Komplett-Turm (inferiert). | JSON-LD-Preis bestätigt: Photovoltaik4all, Solarscouts",
+  "offers": [
+   {
+    "shop": "Photovoltaik4all",
+    "url": "https://www.photovoltaik4all.de/byd-battery-box-hvs-10.2"
+   },
+   {
+    "shop": "Solarscouts",
+    "url": "https://solarscouts.de/byd-hvs-plus-10-2kwh"
+   }
+  ]
+ },
+ {
+  "category": "battery",
+  "manufacturer": "BYD",
+  "model": "Battery-Box Premium HVS+ 12.8 (5 Module + HV-BCU)",
+  "specs": {
+   "usableKwh": 12.8,
+   "chemistry": "LFP",
+   "voltage": "HV",
+   "dodPct": 100,
+   "roundTripEffPct": 95,
+   "modular": "2,56 kWh je Modul, 2–5 Module je Turm (5,12–12,8 kWh), bis 3 Türme parallel (38,4 kWh)",
+   "warrantyYears": 10,
+   "compatibleInverters": "u. a. Fronius, SMA, Kostal Plenticore G3 (Shop-Set Kostal Plenticore G3 + BYD HVS+ bei Photovoltaik4all), KACO; Details BYD-Kompatibilitätsliste",
+   "maxChargeKw": 12.8,
+   "maxDischargeKw": 12.8
+  },
+  "datasheetUrl": "https://portal.segen.co.uk/reseller/docs/Datasheet_Battery-Box%20HVSplus_V1.0_SV_250910.pdf",
+  "priceRef": 4253.73,
+  "priceRefDate": "2026-12-12",
+  "notes": "HVS+ (4. Generation), nicht mit alter HVS-Serie kombinierbar. Max. Dauerstrom 25 A (Peak 55 A/15 s) laut Datenblatt; 12,8 kW/Turm nur für 12.8 ausgewiesen. Datenblatt BYD V1.0 (schwed. Fassung, über Distributor Segen). Solarscouts-Lieferumfang: BCU + Module + Sockel; P4A-Set laut Gewichtsangabe Komplett-Turm (inferiert). | JSON-LD-Preis bestätigt: Photovoltaik4all, Solarscouts",
+  "offers": [
+   {
+    "shop": "Photovoltaik4all",
+    "url": "https://www.photovoltaik4all.de/byd-battery-box-hvs-12.8"
+   },
+   {
+    "shop": "Solarscouts",
+    "url": "https://solarscouts.de/byd-hvs-plus-12-8kwh"
+   }
+  ]
+ },
+ {
+  "category": "battery",
+  "manufacturer": "Huawei",
+  "model": "LUNA2000-7-S1 (1× LUNA2000-7-E1 + LUNA2000-10KW-C1)",
+  "specs": {
+   "usableKwh": 6.9,
+   "maxChargeKw": 3.5,
+   "maxDischargeKw": 3.5,
+   "dodPct": 100,
+   "chemistry": "LFP",
+   "voltage": "HV",
+   "modular": "6,9 kWh je Modul, 1–3 Module je Leistungsmodul (6,9–20,7 kWh), max. 4 Gruppen (82,8 kWh)",
+   "warrantyYears": 10,
+   "compatibleInverters": "Huawei SUN2000-3/4/5/6/8/10KTL-M1, SUN2000-12/15/17/20/25K-MB0, SUN2000-8/10K-LC0, SUN2000-2…6KTL-L1"
+  },
+  "datasheetUrl": "https://solar.huawei.com/de/products/luna2000-7-14-21-s1/",
+  "priceRef": 2791.1,
+  "priceRefDate": "2026-12-12",
+  "notes": "Specs aus Huawei-Datenblatt LUNA2000-7/14/21-S1 (01-202401, über Tepto). Garantie 10 J. laut Tepto-Shopangabe. | JSON-LD-Preis bestätigt: Tepto | Basic Solar: Preis sichtbar auf Seite, JSON-LD weicht ab (z. B. Palettenpreis) | Basic Solar: Summe Einzelpreise: 1× LUNA2000-7-E1 (2199,00) + 1× LUNA2000-10KW-C1 (789,00, https://basic-solar.de/shop/speicher/neu-huawei-luna2000-10kw-c1-power-modul-hv-speicher-controller-u-sockel/)",
+  "offers": [
+   {
+    "shop": "Tepto",
+    "url": "https://www.tepto.de/Huawei-LUNA2000-7-S1-Speicherpaket-7kWh"
+   }
+  ]
+ },
+ {
+  "category": "battery",
+  "manufacturer": "Huawei",
+  "model": "LUNA2000-14-S1 (2× LUNA2000-7-E1 + LUNA2000-10KW-C1)",
+  "specs": {
+   "usableKwh": 13.8,
+   "maxChargeKw": 7,
+   "maxDischargeKw": 7,
+   "dodPct": 100,
+   "chemistry": "LFP",
+   "voltage": "HV",
+   "modular": "6,9 kWh je Modul, 1–3 Module je Leistungsmodul (6,9–20,7 kWh), max. 4 Gruppen (82,8 kWh)",
+   "warrantyYears": 10,
+   "compatibleInverters": "Huawei SUN2000-3/4/5/6/8/10KTL-M1, SUN2000-12/15/17/20/25K-MB0, SUN2000-8/10K-LC0, SUN2000-2…6KTL-L1"
+  },
+  "datasheetUrl": "https://solar.huawei.com/de/products/luna2000-7-14-21-s1/",
+  "priceRef": 4906.44,
+  "priceRefDate": "2026-12-12",
+  "notes": "Specs aus Huawei-Datenblatt LUNA2000-7/14/21-S1 (01-202401, über Tepto). Garantie 10 J. laut Tepto-Shopangabe. | JSON-LD-Preis bestätigt: Tepto, Solarscouts | Basic Solar: Preis sichtbar auf Seite, JSON-LD weicht ab (z. B. Palettenpreis) | Basic Solar: Summe Einzelpreise: 2× LUNA2000-7-E1 (je 2199,00) + 1× LUNA2000-10KW-C1 (789,00)",
+  "offers": [
+   {
+    "shop": "Tepto",
+    "url": "https://www.tepto.de/Huawei-LUNA2000-14-S1-Speicherpaket-14kWh"
+   },
+   {
+    "shop": "Solarscouts",
+    "url": "https://solarscouts.de/Huawei-LUNA2000-14-S1-Solarspeicher-14-kWh-Hochvoltbatterie-fuer-PV-Anlagen"
+   }
+  ]
+ },
+ {
+  "category": "battery",
+  "manufacturer": "Huawei",
+  "model": "LUNA2000-21-S1 (3× LUNA2000-7-E1 + LUNA2000-10KW-C1)",
+  "specs": {
+   "usableKwh": 20.7,
+   "maxChargeKw": 10.5,
+   "maxDischargeKw": 10.5,
+   "dodPct": 100,
+   "chemistry": "LFP",
+   "voltage": "HV",
+   "modular": "6,9 kWh je Modul, 1–3 Module je Leistungsmodul (6,9–20,7 kWh), max. 4 Gruppen (82,8 kWh)",
+   "warrantyYears": 10,
+   "compatibleInverters": "Huawei SUN2000-3/4/5/6/8/10KTL-M1, SUN2000-12/15/17/20/25K-MB0, SUN2000-8/10K-LC0, SUN2000-2…6KTL-L1"
+  },
+  "datasheetUrl": "https://solar.huawei.com/de/products/luna2000-7-14-21-s1/",
+  "priceRef": 6984.45,
+  "priceRefDate": "2026-12-12",
+  "notes": "Specs aus Huawei-Datenblatt LUNA2000-7/14/21-S1 (01-202401, über Tepto). Garantie 10 J. laut Tepto-Shopangabe. | JSON-LD-Preis bestätigt: Tepto, Solarscouts | Basic Solar: Preis sichtbar auf Seite, JSON-LD weicht ab (z. B. Palettenpreis) | Basic Solar: Summe Einzelpreise: 3× LUNA2000-7-E1 (je 2199,00) + 1× LUNA2000-10KW-C1 (789,00)",
+  "offers": [
+   {
+    "shop": "Tepto",
+    "url": "https://www.tepto.de/Huawei-LUNA2000-21-S1-Speicherpaket-21kWh"
+   },
+   {
+    "shop": "Solarscouts",
+    "url": "https://solarscouts.de/Huawei-LUNA2000-21-S1-Solarspeicher-21-kWh-Hochvoltbatterie-fuer-PV-Anlagen"
+   }
+  ]
+ },
+ {
+  "category": "battery",
+  "manufacturer": "Huawei",
+  "model": "LUNA2000-10-S0 (2× LUNA2000-5-E0 + LUNA2000-5KW-C0)",
+  "specs": {
+   "usableKwh": 10,
+   "maxDischargeKw": 5,
+   "dodPct": 100,
+   "chemistry": "LFP",
+   "voltage": "HV",
+   "modular": "5 kWh je Modul, 1–3 Module (5–15 kWh), erweiterbar bis 30 kWh",
+   "warrantyYears": 10,
+   "compatibleInverters": "Huawei ein- und dreiphasige Hybrid-Wechselrichter (L1/M1)"
+  },
+  "datasheetUrl": "https://solar.huawei.com/de/products/luna2000-5-10-15-s0/",
+  "priceRef": 4008.5,
+  "priceRefDate": "2026-12-12",
+  "notes": "Vorgängerserie zu S1. Nominale Entladeleistung 5 kW, max. 7 kW für 10 s (Huawei-Datenblatt DE). Ladeleistung nicht separat angegeben. | JSON-LD-Preis bestätigt: Tepto | Basic Solar: Preis sichtbar auf Seite, JSON-LD weicht ab (z. B. Palettenpreis) | Basic Solar: Summe Einzelpreise: 2× LUNA2000-5-E0 (je 1599,00) + 1× LUNA2000-5KW-C0 (449,00, https://basic-solar.de/shop/speicher/luna2000-5kw-c0-power-module-leistungsmodul/)",
+  "offers": [
+   {
+    "shop": "Tepto",
+    "url": "https://www.tepto.de/Huawei-LUNA2000-10-S0-Speicherpaket-10-kWh"
+   }
+  ]
+ },
+ {
+  "category": "battery",
+  "manufacturer": "Sungrow",
+  "model": "SBR096 V13.2 (3 Module)",
+  "specs": {
+   "usableKwh": 9.6,
+   "dodPct": 100,
+   "chemistry": "LFP",
+   "voltage": "HV",
+   "modular": "3,2 kWh je Modul, 2–8 Module je Turm (6,4–25,6 kWh)",
+   "warrantyYears": 10,
+   "compatibleInverters": "Sungrow SH-RT / SH-T Hybrid-Wechselrichter"
+  },
+  "datasheetUrl": "https://sungrowpower.com/en/products/residential-energy-storage-system/b-sbr064-096-128-160-192-224-256",
+  "priceRef": 3594,
+  "priceRefDate": "2026-12-12",
+  "notes": "Max. Lade-/Entladestrom 30 A, DoD max. 100 % (einstellbar) laut Sungrow-Datenblatt Version 4; Garantie 10 J. laut Photovoltaik4all. | JSON-LD-Preis bestätigt: Photovoltaik4all",
+  "offers": [
+   {
+    "shop": "Photovoltaik4all",
+    "url": "https://www.photovoltaik4all.de/sungrow-sbr096-v13.2-9-6kwh"
+   }
+  ]
+ },
+ {
+  "category": "battery",
+  "manufacturer": "Sungrow",
+  "model": "SBR128 V13.2 (4 Module)",
+  "specs": {
+   "usableKwh": 12.8,
+   "dodPct": 100,
+   "chemistry": "LFP",
+   "voltage": "HV",
+   "modular": "3,2 kWh je Modul, 2–8 Module je Turm (6,4–25,6 kWh)",
+   "warrantyYears": 10,
+   "compatibleInverters": "Sungrow SH-RT / SH-T Hybrid-Wechselrichter"
+  },
+  "datasheetUrl": "https://sungrowpower.com/en/products/residential-energy-storage-system/b-sbr064-096-128-160-192-224-256",
+  "priceRef": 4209.5,
+  "priceRefDate": "2026-12-12",
+  "notes": "Max. Lade-/Entladestrom 30 A, DoD max. 100 % (einstellbar) laut Sungrow-Datenblatt Version 4; Garantie 10 J. laut Photovoltaik4all. | JSON-LD-Preis bestätigt: Photovoltaik4all, Solarscouts",
+  "offers": [
+   {
+    "shop": "Photovoltaik4all",
+    "url": "https://www.photovoltaik4all.de/sungrow-sbr128-v13.2-12-8kwh"
+   },
+   {
+    "shop": "Solarscouts",
+    "url": "https://solarscouts.de/Sungrow-SBR-High-Voltage-LFP-Battery-128kW-SBR128"
+   }
+  ]
+ },
+ {
+  "category": "battery",
+  "manufacturer": "Sungrow",
+  "model": "SBR160 V13.2 (5 Module)",
+  "specs": {
+   "usableKwh": 16,
+   "dodPct": 100,
+   "chemistry": "LFP",
+   "voltage": "HV",
+   "modular": "3,2 kWh je Modul, 2–8 Module je Turm (6,4–25,6 kWh)",
+   "warrantyYears": 10,
+   "compatibleInverters": "Sungrow SH-RT / SH-T Hybrid-Wechselrichter"
+  },
+  "datasheetUrl": "https://sungrowpower.com/en/products/residential-energy-storage-system/b-sbr064-096-128-160-192-224-256",
+  "priceRef": 5740,
+  "priceRefDate": "2026-12-12",
+  "notes": "Max. Lade-/Entladestrom 30 A, DoD max. 100 % (einstellbar) laut Sungrow-Datenblatt Version 4; Garantie 10 J. laut Photovoltaik4all. | JSON-LD-Preis bestätigt: Photovoltaik4all",
+  "offers": [
+   {
+    "shop": "Photovoltaik4all",
+    "url": "https://www.photovoltaik4all.de/sungrow-sbr160-v13.2-16kwh"
+   }
+  ]
+ },
+ {
+  "category": "battery",
+  "manufacturer": "Pylontech",
+  "model": "Force H3 10,24 kWh (2 Module + BMS FC1000)",
+  "specs": {
+   "nominalKwh": 10.24,
+   "dodPct": 95,
+   "cycles": 8000,
+   "chemistry": "LFP",
+   "voltage": "HV",
+   "modular": "5,12 kWh je Modul (FH10050), 2–7 Module je Turm, bis 6 Türme parallel",
+   "compatibleInverters": "breite Drittanbieter-Kompatibilität laut Pylontech-Liste, u. a. Kostal Plenticore G3 (Kompatibilitätsdokument bei Photovoltaik4all)",
+   "usableKwh": 9.69
+  },
+  "datasheetUrl": "https://en.pylontech.com.cn/products/force-h3",
+  "priceRef": 2207.76,
+  "priceRefDate": "2026-12-12",
+  "notes": "Lade-/Entladestrom 50 A empfohlen, 52 A max. (Datenblatt); Zyklen >8000 bei 25 °C. Garantiejahre nicht bestätigt. Herstellerseite JS-lastig; Datenblatt-PDF auch bei Photovoltaik4all. | JSON-LD-Preis bestätigt: Photovoltaik4all, Solarscouts",
+  "offers": [
+   {
+    "shop": "Photovoltaik4all",
+    "url": "https://www.photovoltaik4all.de/pylontech-force-h3-hv-system-9-69-kwh"
+   },
+   {
+    "shop": "Solarscouts",
+    "url": "https://solarscouts.de/pylontech-force-h3"
+   }
+  ]
+ },
+ {
+  "category": "battery",
+  "manufacturer": "Pylontech",
+  "model": "Force H3 15,36 kWh (3 Module + BMS FC1000)",
+  "specs": {
+   "nominalKwh": 15.36,
+   "dodPct": 95,
+   "cycles": 8000,
+   "chemistry": "LFP",
+   "voltage": "HV",
+   "modular": "5,12 kWh je Modul (FH10050), 2–7 Module je Turm, bis 6 Türme parallel",
+   "compatibleInverters": "breite Drittanbieter-Kompatibilität laut Pylontech-Liste, u. a. Kostal Plenticore G3 (Kompatibilitätsdokument bei Photovoltaik4all)",
+   "usableKwh": 14.73
+  },
+  "datasheetUrl": "https://en.pylontech.com.cn/products/force-h3",
+  "priceRef": 3042.87,
+  "priceRefDate": "2026-12-12",
+  "notes": "Lade-/Entladestrom 50 A empfohlen, 52 A max. (Datenblatt); Zyklen >8000 bei 25 °C. Garantiejahre nicht bestätigt. Herstellerseite JS-lastig; Datenblatt-PDF auch bei Photovoltaik4all. | JSON-LD-Preis bestätigt: Photovoltaik4all, Solarscouts",
+  "offers": [
+   {
+    "shop": "Photovoltaik4all",
+    "url": "https://www.photovoltaik4all.de/pylontech-force-h3-hv-system-14-73-kwh"
+   },
+   {
+    "shop": "Solarscouts",
+    "url": "https://solarscouts.de/pylontech-force-h3-15-4-kwh"
+   }
+  ]
+ },
+ {
+  "category": "battery",
+  "manufacturer": "Fronius",
+  "model": "Reserva 9.5 (3 Module + BMS + Basis)",
+  "specs": {
+   "usableKwh": 9.47,
+   "chemistry": "LFP",
+   "voltage": "HV",
+   "modular": "3,15 kWh je Modul, 2–5 Module (6,3–15,8 kWh), bis 4 Batterien parallel",
+   "warrantyYears": 10,
+   "compatibleInverters": "Fronius Hybrid-Wechselrichter (GEN24 Plus, Verto Plus), ausgenommen Symo Hybrid"
+  },
+  "datasheetUrl": "https://www.fronius.com/de/solarenergie/eigenheim/produkte-und-loesungen/strom-speichern/reserva",
+  "priceRef": 3618.66,
+  "priceRefDate": "2026-12-12",
+  "notes": "Max. Ausgangsstrom 32 A (vom WR limitiert). Specs aus Fronius-Datenblatt DE V02 Feb 2025. | JSON-LD-Preis bestätigt: Photovoltaik4all, Solarscouts",
+  "offers": [
+   {
+    "shop": "Photovoltaik4all",
+    "url": "https://www.photovoltaik4all.de/speicher/fronius/fronius-reserva-9.5"
+   },
+   {
+    "shop": "Solarscouts",
+    "url": "https://solarscouts.de/Fronius-Reserva-95-kWh-Speicherpaket-3-Module-BMS-Base"
+   }
+  ]
+ },
+ {
+  "category": "battery",
+  "manufacturer": "Fronius",
+  "model": "Reserva 12.6 (4 Module + BMS + Basis)",
+  "specs": {
+   "usableKwh": 12.63,
+   "chemistry": "LFP",
+   "voltage": "HV",
+   "modular": "3,15 kWh je Modul, 2–5 Module (6,3–15,8 kWh), bis 4 Batterien parallel",
+   "warrantyYears": 10,
+   "compatibleInverters": "Fronius Hybrid-Wechselrichter (GEN24 Plus, Verto Plus), ausgenommen Symo Hybrid"
+  },
+  "datasheetUrl": "https://www.fronius.com/de/solarenergie/eigenheim/produkte-und-loesungen/strom-speichern/reserva",
+  "priceRef": 4348.85,
+  "priceRefDate": "2026-12-12",
+  "notes": "Max. Ausgangsstrom 32 A (vom WR limitiert). Specs aus Fronius-Datenblatt DE V02 Feb 2025. | JSON-LD-Preis bestätigt: Solarscouts",
+  "offers": [
+   {
+    "shop": "Solarscouts",
+    "url": "https://solarscouts.de/Fronius-Reserva-126kWh-Speicherpaket-4-Module-BMS-Base"
+   }
+  ]
+ },
+ {
+  "category": "battery",
+  "manufacturer": "Fronius",
+  "model": "Reserva 15.8 (5 Module + BMS + Basis)",
+  "specs": {
+   "usableKwh": 15.79,
+   "chemistry": "LFP",
+   "voltage": "HV",
+   "modular": "3,15 kWh je Modul, 2–5 Module (6,3–15,8 kWh), bis 4 Batterien parallel",
+   "warrantyYears": 10,
+   "compatibleInverters": "Fronius Hybrid-Wechselrichter (GEN24 Plus, Verto Plus), ausgenommen Symo Hybrid"
+  },
+  "datasheetUrl": "https://www.fronius.com/de/solarenergie/eigenheim/produkte-und-loesungen/strom-speichern/reserva",
+  "priceRef": 5438.06,
+  "priceRefDate": "2026-12-12",
+  "notes": "Max. Ausgangsstrom 32 A (vom WR limitiert). Specs aus Fronius-Datenblatt DE V02 Feb 2025. | JSON-LD-Preis bestätigt: Photovoltaik4all, Solarscouts",
+  "offers": [
+   {
+    "shop": "Photovoltaik4all",
+    "url": "https://www.photovoltaik4all.de/speicher/fronius/fronius-reserva-15.8"
+   },
+   {
+    "shop": "Solarscouts",
+    "url": "https://solarscouts.de/Fronius-Reserva-158kWh-Speicherpaket-5-Module-BMS-Base"
+   }
+  ]
+ },
+ {
+  "category": "battery",
+  "manufacturer": "Fronius",
+  "model": "Reserva Pro 12.0 (3 Module + BMS + Basis)",
+  "specs": {
+   "usableKwh": 11.9,
+   "chemistry": "LFP",
+   "voltage": "HV",
+   "modular": "3,98 kWh je Modul, 3–8 Module (11,9–31,9 kWh), bis 4 Batterien parallel",
+   "warrantyYears": 10,
+   "compatibleInverters": "Fronius Primo GEN24 Plus, Symo GEN24 Plus, Verto Plus"
+  },
+  "datasheetUrl": "https://www.fronius.com/de/solarenergie/eigenheim/produkte-und-loesungen/strom-speichern/reserva-pro",
+  "priceRef": 4998,
+  "priceRefDate": "2026-12-12",
+  "notes": "Max. Ausgangsstrom 50 A; Garantie 10 J. (80 % SOH) laut Fronius-Datenblatt EN V02 Jan 2026. Weitere Stufen 16.0/20.0 bei Photovoltaik4all (16.0: 6248 €). | JSON-LD-Preis bestätigt: Photovoltaik4all",
+  "offers": [
+   {
+    "shop": "Photovoltaik4all",
+    "url": "https://www.photovoltaik4all.de/fronius-reserva-pro-12.0"
+   }
+  ]
+ },
+ {
+  "category": "battery",
+  "manufacturer": "SMA",
+  "model": "Home Storage 9.8 (3× HS-BM-3.28-10)",
+  "specs": {
+   "usableKwh": 9.84,
+   "roundTripEffPct": 94.5,
+   "cycles": 8000,
+   "chemistry": "LFP",
+   "voltage": "HV",
+   "modular": "3,28 kWh je Modul, 1–5 Module (3,28–16,4 kWh)",
+   "warrantyYears": 10,
+   "compatibleInverters": "SMA Sunny Tripower Smart Energy (STP-SE, 6.5–16.4), Sunny Boy Smart Energy (SB-SE, 3.2–13.1)"
+  },
+  "datasheetUrl": "https://files.sma.de/downloads/HS-BM-10-DS-de-14.pdf",
+  "priceRef": 3548,
+  "priceRefDate": "2026-12-12",
+  "notes": "Wirkungsgrad 94,5 % = 'Batterie-Wirkungsgrad' laut Datenblatt; Max. Lade-/Entladestrom 36 A; Garantie 2/10 J. (10 J. nur mit Registrierung). Bodensockel HS-BU-10 optional. | JSON-LD-Preis bestätigt: Photovoltaik4all",
+  "offers": [
+   {
+    "shop": "Photovoltaik4all",
+    "url": "https://www.photovoltaik4all.de/sma-home-storage-9.8"
+   }
+  ]
+ },
+ {
+  "category": "battery",
+  "manufacturer": "SMA",
+  "model": "Home Storage 13.1 (4× HS-BM-3.28-10)",
+  "specs": {
+   "usableKwh": 13.12,
+   "roundTripEffPct": 94.5,
+   "cycles": 8000,
+   "chemistry": "LFP",
+   "voltage": "HV",
+   "modular": "3,28 kWh je Modul, 1–5 Module (3,28–16,4 kWh)",
+   "warrantyYears": 10,
+   "compatibleInverters": "SMA Sunny Tripower Smart Energy (STP-SE, 6.5–16.4), Sunny Boy Smart Energy (SB-SE, 3.2–13.1)"
+  },
+  "datasheetUrl": "https://files.sma.de/downloads/HS-BM-10-DS-de-14.pdf",
+  "priceRef": 4689,
+  "priceRefDate": "2026-12-12",
+  "notes": "Wirkungsgrad 94,5 % = 'Batterie-Wirkungsgrad' laut Datenblatt; Max. Lade-/Entladestrom 36 A; Garantie 2/10 J. (10 J. nur mit Registrierung). Bodensockel HS-BU-10 optional. | JSON-LD-Preis bestätigt: Photovoltaik4all",
+  "offers": [
+   {
+    "shop": "Photovoltaik4all",
+    "url": "https://www.photovoltaik4all.de/sma-home-storage-13.1"
+   }
+  ]
+ },
+ {
+  "category": "battery",
+  "manufacturer": "Dyness",
+  "model": "Tower Pro TP11 (3 Module HV9640 + BDU)",
+  "specs": {
+   "nominalKwh": 11.52,
+   "usableKwh": 10.944,
+   "maxChargeKw": 11.52,
+   "maxDischargeKw": 11.52,
+   "dodPct": 95,
+   "cycles": 8000,
+   "chemistry": "LFP",
+   "voltage": "HV",
+   "modular": "3,84 kWh je Modul, 2–6 Module je Turm (7,68–23,04 kWh), bis 12 Türme parallel",
+   "warrantyYears": 10,
+   "compatibleInverters": "Kostal, Ingeteam, Solis, GoodWe, Kaco, Solplanet, Deye, Hoymiles, Solinteg u. a. (laut Photovoltaik4all)"
+  },
+  "datasheetUrl": "https://dyness.com/Public/Uploads/uploadfile/files/20241227/TowerProDatasheet.pdf",
+  "priceRef": 2568,
+  "priceRefDate": "2026-12-12",
+  "notes": "Garantie 10 J. (15 J. optional) laut Dyness-Datenblatt; DC-Lade-/Entladewirkungsgrad 97 % laut Datenblatt (kein AC-Roundtrip). Leistung 1C. | JSON-LD-Preis bestätigt: Photovoltaik4all",
+  "offers": [
+   {
+    "shop": "Photovoltaik4all",
+    "url": "https://www.photovoltaik4all.de/dyness-tower-pro-tp11"
+   }
+  ]
+ },
+ {
+  "category": "battery",
+  "manufacturer": "Dyness",
+  "model": "Tower Pro TP15 (4 Module HV9640 + BDU)",
+  "specs": {
+   "nominalKwh": 15.36,
+   "usableKwh": 14.592,
+   "maxChargeKw": 15.36,
+   "maxDischargeKw": 15.36,
+   "dodPct": 95,
+   "cycles": 8000,
+   "chemistry": "LFP",
+   "voltage": "HV",
+   "modular": "3,84 kWh je Modul, 2–6 Module je Turm (7,68–23,04 kWh), bis 12 Türme parallel",
+   "warrantyYears": 10,
+   "compatibleInverters": "Kostal, Ingeteam, Solis, GoodWe, Kaco, Solplanet, Deye, Hoymiles, Solinteg u. a. (laut Photovoltaik4all)"
+  },
+  "datasheetUrl": "https://dyness.com/Public/Uploads/uploadfile/files/20241227/TowerProDatasheet.pdf",
+  "priceRef": 3260,
+  "priceRefDate": "2026-12-12",
+  "notes": "Garantie 10 J. (15 J. optional) laut Dyness-Datenblatt; DC-Lade-/Entladewirkungsgrad 97 % laut Datenblatt (kein AC-Roundtrip). Leistung 1C. | JSON-LD-Preis bestätigt: Photovoltaik4all",
+  "offers": [
+   {
+    "shop": "Photovoltaik4all",
+    "url": "https://www.photovoltaik4all.de/dyness-tower-pro-tp15"
+   }
+  ]
+ },
+ {
+  "category": "battery",
+  "manufacturer": "Anker SOLIX",
+  "model": "SOLIX X1-H10K-T 10 kWh Speicherpaket (Power Module 10 kW 3ph + 2× 5 kWh Akku)",
+  "specs": {
+   "nominalKwh": 10,
+   "chemistry": "LFP",
+   "voltage": "HV",
+   "modular": "5 kWh je Akkumodul, max. 4 je Turm, max. 6 Module (30 kWh)",
+   "warrantyYears": 10,
+   "compatibleInverters": "All-in-One mit integriertem 10-kW-3-Phasen-Hybrid-Wechselrichter (2 MPPT)"
+  },
+  "datasheetUrl": "https://www.ankersolix.com/de/x1-energy-storage-system-hes",
+  "priceRef": 4089,
+  "priceRefDate": "2026-12-12",
+  "notes": "Preis inkl. Wechselrichter (All-in-One), nicht direkt mit reinen Batterien vergleichbar. Shop nennt 'max. Lade-/Entladeleistung 3 kW' ohne Bezug (je Modul?), daher nicht übernommen. Ersatzstrom <10 ms laut Shop. Datenblatt-PDF ist bildbasiert, Specs aus Photovoltaik4all-Tabelle. | JSON-LD-Preis bestätigt: Photovoltaik4all",
+  "offers": [
+   {
+    "shop": "Photovoltaik4all",
+    "url": "https://www.photovoltaik4all.de/anker-solix-x1-h10k-t-10-kwh-speicherpaket"
+   }
+  ]
+ },
+ {
+  "category": "wind",
+  "manufacturer": "SkyWind Energy GmbH",
+  "model": "SkyWind NG (230/110 V, 0,6-kW-Konfiguration)",
+  "specs": {
+   "ratedW": 609,
+   "ratedWindMs": 16,
+   "cutInMs": 5,
+   "rotorDiameterM": 1.5,
+   "axis": "horizontal",
+   "powerCurve": [
+    [
+     5,
+     0
+    ],
+    [
+     5.5,
+     6
+    ],
+    [
+     6,
+     19
+    ],
+    [
+     6.5,
+     33
+    ],
+    [
+     7,
+     51
+    ],
+    [
+     7.5,
+     79
+    ],
+    [
+     8,
+     105
+    ],
+    [
+     8.5,
+     135
+    ],
+    [
+     9,
+     168
+    ],
+    [
+     9.5,
+     198
+    ],
+    [
+     10,
+     236
+    ],
+    [
+     10.5,
+     273
+    ],
+    [
+     11,
+     310
+    ],
+    [
+     11.5,
+     345
+    ],
+    [
+     12,
+     383
+    ],
+    [
+     12.5,
+     419
+    ],
+    [
+     13,
+     452
+    ],
+    [
+     13.5,
+     488
+    ],
+    [
+     14,
+     517
+    ],
+    [
+     14.5,
+     544
+    ],
+    [
+     15,
+     564
+    ],
+    [
+     15.5,
+     577
+    ],
+    [
+     15.9,
+     609
+    ]
+   ]
+  },
+  "datasheetUrl": "https://www.myskywind.com/_files/ugd/e1beb6_7e11caf878f54424b9b44e7e839fe958.pdf",
+  "priceRef": 2949,
+  "priceRefDate": "2026-12-12",
+  "notes": "Preise inkl. 19 % MwSt. (Windanlage, kein 0-%-Satz ausgewiesen), Lieferzeit ca. 90 Tage. Leistungskurve: zertifizierte Messung ICC-SWCC SWCC-23-07 (ACP 101-1-2021, auf Meereshöhe 1,225 kg/m³ korrigiert, Bins <5 m/s negativ -> 0 W gesetzt); Quelle https://smallwindcertification.org/wp-content/uploads/2025/11/SWCC-23-07-Summary-Report.pdf. ratedWindMs = Peak-Power-Windgeschwindigkeit laut SWCC (609 W bei 16 m/s); Referenzertrag 615 kWh/a bei 6 m/s Jahresmittel; Cut-out 16 m/s. Produktseite nennt 600 W Nenn-/1.000 W Max.-Leistung, Zertifizierung gilt nur für 0,6 kW. Garantie 3 J., verlängerbar bis 20 J. BLACK-WEEK-Preis ist befristete Aktion.",
+  "offers": [
+   {
+    "shop": "SkyWind Hersteller-Shop (myskywind.shop)",
+    "url": "https://myskywind.shop/p/66A3B631-1245-1DC3-BF80-0A4835816B71"
+   },
+   {
+    "shop": "SkyWind Hersteller-Shop (myskywind.shop), Aktion BLACK WEEK",
+    "url": "https://myskywind.shop/p/6AEC9351-9B51-204E-DC16-0A4835825DB9"
+   }
+  ]
+ },
+ {
+  "category": "wind",
+  "manufacturer": "BRAUN Windturbinen GmbH",
+  "model": "ANTARIS 3.5 kW (netzgekoppelt)",
+  "specs": {
+   "ratedW": 3700,
+   "cutInMs": 2.2,
+   "rotorDiameterM": 3.5,
+   "axis": "horizontal"
+  },
+  "datasheetUrl": "https://braun-windturbinen.com/produkte/antaris-kleinwindanlagen/antaris-3-5-kw/",
+  "priceRef": 16996.38,
+  "priceRefDate": "2026-12-12",
+  "notes": "Hersteller (Nauroth, DE): 3.700 W bei 420 rpm und 400 VDC, Rotor ca. 3,50 m (optional 3,00 m), 3 Blätter, Netzparallel 1-phasig mit FIMER UNO 4.0 kW. Leistungsdiagramm nur als Grafik, keine Zahlentabelle -> keine powerCurve. Cut-in 2,2 m/s laut Shopseite (Wattuneed), nicht im Herstellerdatenblatt gesehen. Wattuneed ist ein französischer Shop: Preis 'inklusive Steuer' (vermutlich frz. MwSt.), Versand ab Frankreich; Mast/Montage nicht enthalten. Kein deutscher Shop mit öffentlichem Preis gefunden. | JSON-LD-Preis bestätigt: Wattuneed",
+  "offers": [
+   {
+    "shop": "Wattuneed",
+    "url": "https://www.wattuneed.com/de/windkraftanlage/301-1660-Windkraftanlage-fur-Haushalte-ANTARIS-3-5-kW-0768563821486.html"
+   }
+  ]
+ },
+ {
+  "category": "wind",
+  "manufacturer": "iSTA-Breeze",
+  "model": "IstaBreeze 2000 W 230 V Windkraftanlage (3 Flügel, Steckdosen-Einspeisung)",
+  "specs": {
+   "ratedW": 2000
+  },
+  "datasheetUrl": "https://istabreeze.store/products/istabreeze-2000w-230v",
+  "priceRef": 1100,
+  "priceRefDate": "2026-12-12",
+  "notes": "Preis inkl. MwSt.; 5-Flügel-Variante 1.130 € (JSON-LD). Auf der Seite keine Angaben zu Nennwind, Anlaufwind, Rotordurchmesser oder Leistungskurve; 2000 W ist die Max.-Ausgangsleistung des mitgelieferten Netz-Wechselrichters SUN-2000G2-WAL-H. Keine unabhängige Zertifizierung gesehen; Nennleistungsangaben solcher Anlagen sind erfahrungsgemäß optimistisch. Garantie 2 Jahre. Weitere Händler fast nur auf eBay (ausgeschlossen). | JSON-LD-Preis bestätigt: istabreeze.store (Hersteller-Shop)",
+  "offers": [
+   {
+    "shop": "istabreeze.store (Hersteller-Shop)",
+    "url": "https://istabreeze.store/products/istabreeze-2000w-230v"
+   }
+  ]
+ },
+ {
+  "category": "other",
+  "manufacturer": "go-e",
+  "model": "go-e Charger Gemini flex 2.0 11 kW",
+  "specs": {
+   "kind": "wallbox",
+   "description": "Mobile/fest installierbare 11-kW-Wallbox (6–16 A, 1-/3-phasig umschaltbar) mit PV-Überschussladen, IP66, ISO 15118 V2X-/Plug&Charge-ready.",
+   "unit": "Stück"
+  },
+  "datasheetUrl": "https://go-e.com/de-de/produkte/go-e-charger-gemini-flex-2-0",
+  "priceRef": 639,
+  "priceRefDate": "2026-12-12",
+  "notes": "Preis inkl. 19 % MwSt. Gewicht ca. 1,63 kg (11 kW). Tibber-Store listet 'go-e Gemini Flex' 11 kW für 589 € (JSON-LD), Generation (1.0/2.0) dort nicht eindeutig -> nicht als Offer gewertet. In den PV-Shops photovoltaik4all/tepto nicht geführt. | JSON-LD-Preis bestätigt: Proshop",
+  "offers": []
+ },
+ {
+  "category": "other",
+  "manufacturer": "Shelly",
+  "model": "Shelly Pro 3EM 120A v2",
+  "specs": {
+   "kind": "smartmeter",
+   "description": "Dreiphasiger Energiezähler für die Hutschiene mit 3×120-A-Stromwandlern, WLAN/LAN/Bluetooth, 1 % Messgenauigkeit, als Netzbezugs-/Einspeisezähler für Speicher- und Energiemanagement.",
+   "unit": "Stück"
+  },
+  "datasheetUrl": "https://www.shelly.com/de/products/shelly-pro-3em-v2",
+  "priceRef": 119.9,
+  "priceRefDate": "2026-12-12",
+  "notes": "5 Jahre Herstellergarantie (Shelly-Seite). tepto-Preis mit 0 % MwSt., Alternate/Shelly-Store inkl. 19 % MwSt. | JSON-LD-Preis bestätigt: Tepto, Alternate, Shelly Store (Hersteller)",
+  "offers": [
+   {
+    "shop": "Tepto",
+    "url": "https://www.tepto.de/Smart-Meter-Shelly-Pro-3EM-120A-v2-Intelligenter-Stromzaehler"
+   },
+   {
+    "shop": "Alternate",
+    "url": "https://www.alternate.de/Shelly/Pro-3EM-120A-v2-Messger%C3%A4t/html/product/100218843"
+   },
+   {
+    "shop": "Shelly Store (Hersteller)",
+    "url": "https://www.shelly.com/de/products/shelly-pro-3em-v2"
+   }
+  ]
+ },
+ {
+  "category": "other",
+  "manufacturer": "K2 Systems",
+  "model": "K2 SingleRail Montageset 1 Reihe mit 10 Modulen (Ziegeldach, SingleHook 3S)",
+  "specs": {
+   "kind": "mounting",
+   "description": "Schrägdach-Montageset für eine Modulreihe mit 10 Modulen: 10× SingleRail 36 (2,40 m), 21× Dachhaken SingleHook 3S, 18 Mittel-/4 Endklemmen (25–40 mm), Schienenverbinder, Holzbauschrauben, Endkappen.",
+   "unit": "Set (10 Module)"
+  },
+  "datasheetUrl": "https://k2-systems.com/produktloesungen/singlerail/",
+  "priceRef": 448,
+  "priceRefDate": "2026-12-12",
+  "notes": "Entspricht 44,80 € je Modul (448 €/10). Gleiche Serie bei Tepto: 2 Module 105 €, 3 Module 145 €, 5 Module 241 € (JSON-LD). 0 % MwSt. Statik/Sparrenabstand nicht geprüft. | JSON-LD-Preis bestätigt: Tepto",
+  "offers": [
+   {
+    "shop": "Tepto",
+    "url": "https://www.tepto.de/K2-SingleRail-Montageset-1-Reihe-mit-10-Modulen"
+   }
+  ]
+ },
+ {
+  "category": "other",
+  "manufacturer": "Tigo Energy",
+  "model": "Tigo TS4-A-O 700 W (MC4 EVO2)",
+  "specs": {
+   "kind": "optimizer",
+   "description": "Nachrüst-Leistungsoptimierer je Modul bis 700 W, 16–80 V Eingang, max. 15 A Eingangsstrom, 99,6 % Effizienz, IP68; Monitoring über Tigo CCA/TAP.",
+   "unit": "je Modul"
+  },
+  "datasheetUrl": "https://www.tigoenergy.com/product/ts4-a-o",
+  "priceRef": 33.25,
+  "priceRefDate": "2026-12-12",
+  "notes": "25 Jahre Herstellergarantie (Shopangaben). Für Monitoring/Abschaltung zusätzlich CCA + TAP nötig (p4a: CCA-Set 154 €). Max. 15 A Eingangsstrom passt zu aktuellen 54-Zellen-Modulen mit Isc bis ca. 15 A; Isc des Moduls prüfen. | JSON-LD-Preis bestätigt: Photovoltaik4all, Tepto",
+  "offers": [
+   {
+    "shop": "Photovoltaik4all",
+    "url": "https://www.photovoltaik4all.de/leistungsoptimierer/tigo-ts4-a-o-yellow-optimierer-700-w-mc4-evo2"
+   },
+   {
+    "shop": "Tepto",
+    "url": "https://www.tepto.de/TIGO-Optimierer-TS4-A-O-700W"
+   }
+  ]
+ },
+ {
+  "category": "other",
+  "manufacturer": "Huawei",
+  "model": "Huawei MERC-600W-PA0 Smart Module Controller",
+  "specs": {
+   "kind": "optimizer",
+   "description": "Modul-Leistungsoptimierer für Huawei SUN2000/SUN5000-Wechselrichter, Module bis 600 W, 10–80 V, max. Isc 16 A, 99,5 % max./99,0 % gewichteter Wirkungsgrad, IP68.",
+   "unit": "je Modul"
+  },
+  "datasheetUrl": "https://www.tepto.de/Huawei-Optimierer-MERC-600W-PA0",
+  "priceRef": 45.5,
+  "priceRefDate": "2026-12-12",
+  "notes": "Nachfolger des SUN2000-450W-P2 (tepto 29 €, aber max. Isc 13 A – zu wenig für aktuelle Module mit ~15 A). Kein Hersteller-Datenblattlink verifiziert, Specs von der tepto-Produktseite. Nicht mit 450W-P2/600W-P im selben Controller mischbar (lt. Huawei-Spezifikation, via Suche). | JSON-LD-Preis bestätigt: Tepto",
+  "offers": [
+   {
+    "shop": "Tepto",
+    "url": "https://www.tepto.de/Huawei-Optimierer-MERC-600W-PA0"
+   }
+  ]
+ },
+ {
+  "category": "other",
+  "manufacturer": "SMA",
+  "model": "SMA Sunny Home Manager 2.0 (HM-20)",
+  "specs": {
+   "kind": "energymanager",
+   "description": "Energiemanager mit integrierter Messeinrichtung am Netzanschlusspunkt (1 % Messgenauigkeit, 1000-ms-Messzyklus), steuert kompatible schaltbare Verbraucher nach PV-Überschuss, Visualisierung über Sunny Portal.",
+   "unit": "Stück"
+  },
+  "datasheetUrl": "https://www.sma.de/produkte/monitoring-control/sunny-home-manager-20",
+  "priceRef": 490,
+  "priceRefDate": "2026-12-12",
+  "notes": "Garantie 2 Jahre (Shopangabe). Sinnvoll v. a. mit SMA-Wechselrichtern. Nur ein Shopangebot mit Preis gefunden. | JSON-LD-Preis bestätigt: Photovoltaik4all",
+  "offers": [
+   {
+    "shop": "Photovoltaik4all",
+    "url": "https://www.photovoltaik4all.de/datenlogger/sma-sunny-home-manager-2.0"
+   }
+  ]
+ }
+]

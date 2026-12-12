@@ -7,6 +7,7 @@ import type { OptimizeResult } from "@/lib/sim/optimize";
 import type { Scenario, Sizes, Weather } from "@/lib/sim/types";
 import { LoadTab, MoneyTab, SiteTab, SystemTab, type SetScenario, type WeatherState } from "./InputTabs";
 import { OptimizeTab, type OptimizeState } from "./OptimizeTab";
+import { CatalogTab } from "./CatalogTab";
 import { AccountPanel, startCheckout, type Billing } from "./AccountPanel";
 import { ResultTab } from "./ResultTab";
 import { Button, Card, euro, fmt, pct } from "./ui";
@@ -16,6 +17,7 @@ const TABS = [
   { id: "site", label: "Standort" },
   { id: "load", label: "Verbrauch" },
   { id: "system", label: "Anlage" },
+  { id: "catalog", label: "Komponenten" },
   { id: "money", label: "Preise" },
   { id: "result", label: "Ergebnis" },
   { id: "optimize", label: "Optimierung" },
@@ -490,6 +492,7 @@ export default function App() {
         {tab === "site" && <SiteTab s={scenario} set={set} weather={weather} prepared={prepared} state={weatherState} onDownload={() => void download()} />}
         {tab === "load" && <LoadTab s={scenario} set={set} prepared={prepared} />}
         {tab === "system" && <SystemTab s={scenario} set={set} prepared={prepared} />}
+        {tab === "catalog" && <CatalogTab s={scenario} set={set} />}
         {tab === "money" && <MoneyTab s={scenario} set={set} />}
         {tab === "result" &&
           (result && prepared && deferred ? (

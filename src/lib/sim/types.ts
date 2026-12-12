@@ -136,8 +136,12 @@ export interface Scenario {
     feedInAfter: number;
   };
   costs: {
-    /** Je Modul inklusive Montage in €. */
+    /** Modulpreis je Stück in €, ohne Montage. */
     panel: number;
+    /** Unterkonstruktion und Befestigungsmaterial je Modul in €. */
+    mountingMaterial: number;
+    /** Montagearbeit je Modul in €. */
+    mountingLabor: number;
     pvFixed: number;
     inverterFixed: number;
     inverterPerKw: number;

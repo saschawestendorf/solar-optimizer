@@ -331,7 +331,7 @@ export function economics(s: Scenario, sizes: Sizes, first: Flows, last: Flows):
   const horizon = Math.max(1, Math.round(s.life.horizon));
   const kw = inverterKw(s, sizes.panels);
   const capex = {
-    pv: sizes.panels > 0 ? sizes.panels * c.panel + c.pvFixed : 0,
+    pv: sizes.panels > 0 ? sizes.panels * (c.panel + c.mountingMaterial + c.mountingLabor) + c.pvFixed : 0,
     inverter: sizes.panels > 0 ? c.inverterFixed + kw * c.inverterPerKw : 0,
     battery: sizes.batteryKwh > 0 ? c.batteryFixed + sizes.batteryKwh * c.batteryPerKwh : 0,
     wind: sizes.windCount > 0 ? c.windFixed + sizes.windCount * c.windPerUnit : 0,
