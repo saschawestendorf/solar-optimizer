@@ -345,7 +345,7 @@ export const TOOLS: ToolDef<Ctx>[] = [
     name: "apply_component",
     title: "Komponente ins Szenario übernehmen",
     description:
-      "Überträgt Datenblattwerte und Preis einer Komponente in ein gespeichertes Szenario. Modul: Leistung, Temperaturkoeffizient, NOCT, Alterung, Modulpreis (Montage für Material und Arbeit steht getrennt in costs.mountingMaterial und costs.mountingLabor und bleibt unverändert). " +
+      "Überträgt Datenblattwerte und Preis einer Komponente in ein gespeichertes Szenario. Modul: Leistung, Temperaturkoeffizient, NOCT, Alterung, Modulpreis (Material steht getrennt in costs.mountingMaterial, Arbeit als Stunden in costs.laborHoursPerPanel/laborHoursInverter/laborHoursBattery mal costs.laborRate; beides bleibt unverändert). Merkt sich die Auswahl in catalog. " +
       "Wechselrichter: feste Nennleistung, Wirkungsgradkurve auf den Datenblatt-Höchstwert skaliert, Preis als Grundpreis. " +
       "Speicher: nutzbare Kapazität, Leistung, Wirkungsgrade, Preis je kWh. Kleinwind: Name, Kennlinie, Preis je Anlage. Liefert die Liste der Änderungen.",
     inputSchema: {
@@ -364,6 +364,7 @@ export const TOOLS: ToolDef<Ctx>[] = [
       const { scenario: next, changes } = applyComponent(scenario, item, {
         price: typeof a.price === "number" && a.price > 0 ? a.price : undefined,
       });
+      next.catalog[item.category as "module" | "inverter" | "battery" | "wind"] = item.id;
       const s = parseScenario(next);
       await db()`update scenarios set data = ${db().json(s as never)}, updated_at = now() where id = ${id} and user_id = ${ctx.user.id}`;
       return { id, komponente: `${item.manufacturer} ${item.model}`, aenderungen: changes, gespeichert: true };

@@ -73,7 +73,7 @@ export function applyComponent(s: Scenario, item: CatalogItem, opts: ApplyOption
       if (Number.isFinite(power) && power > 0) set("Lade- und Entladeleistung", s.battery.cRate, round(power / usable, 2), (v) => (next.battery.cRate = v), " kW je kWh");
       if (price) {
         set("Speicher Grundpreis", s.costs.batteryFixed, 0, (v) => (next.costs.batteryFixed = v), " €");
-        set("Speicher je kWh", s.costs.batteryPerKwh, round(price / usable, 0), (v) => (next.costs.batteryPerKwh = v), " €/kWh");
+        set("Speicher je kWh", s.costs.batteryPerKwh, round(price / usable, 2), (v) => (next.costs.batteryPerKwh = v), " €/kWh");
       }
     }
     if (sp.roundTripEffPct) {

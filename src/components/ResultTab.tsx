@@ -151,7 +151,7 @@ export function ResultTab({ s, prepared, result }: { s: Scenario; prepared: Prep
         <Card title="Investition">
           <table className="w-full text-sm">
             <tbody>
-              <Row label={`Module (${result.sizes.panels} Stück) und Montage`} value={euro(econ.capex.pv)} />
+              <Row label={`Module (${result.sizes.panels} Stück), Montage und Arbeit`} value={euro(econ.capex.pv)} />
               <Row label={`Wechselrichter (${fmt(econ.inverterKw, 1)} kW)`} value={euro(econ.capex.inverter)} />
               <Row label={`Speicher (${fmt(result.sizes.batteryKwh, 1)} kWh)`} value={euro(econ.capex.battery)} />
               <Row label={`Windkraft (${result.sizes.windCount} Anlagen)`} value={euro(econ.capex.wind)} />

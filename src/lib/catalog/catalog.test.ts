@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { defaultScenario, normalizeScenario } from "../sim/defaults";
+import { capexBreakdown, capexOf } from "../sim/engine";
 import { applyComponent } from "./apply";
 import { extractOffer, parsePrice } from "./extract";
 import { isPrivateAddress, parseRobots, robotsAllows } from "./fetch";
@@ -105,9 +106,20 @@ const item = (over: Partial<CatalogItem>): CatalogItem => ({
 describe("Montagekosten", () => {
   it("rechnet Material und Arbeit je Modul getrennt und lässt alte Szenarien unverändert", () => {
     const fresh = normalizeScenario({});
-    expect(fresh.costs).toMatchObject({ panel: 85, mountingMaterial: 50, mountingLabor: 50 });
+    expect(fresh.costs).toMatchObject({ panel: 87, mountingMaterial: 50, laborRate: 60, laborHoursPerPanel: 0.8, laborHoursInverter: 4, laborHoursBattery: 3 });
+    const sizes = { panels: 20, batteryKwh: 10, windCount: 0 };
+    const b = capexBreakdown(fresh, sizes);
+    expect(b.laborPanels).toBe(20 * 0.8 * 60);
+    expect(b.laborHours).toBe(23);
+    // Gleiche Summe wie vor der Aufteilung: 185 € je Modul, 600 € und 800 € Grundpreis inklusive Arbeit.
+    expect(capexOf(fresh, sizes).total).toBeCloseTo(20 * 185 + 2500 + 600 + fresh.inverter.sizingRatio * 20 * fresh.pv.panelWp / 1000 * 110 + 800 + 10 * 280);
+
     const old = normalizeScenario({ costs: { panel: 185 } });
-    expect(old.costs).toMatchObject({ panel: 185, mountingMaterial: 0, mountingLabor: 0 });
+    expect(old.costs).toMatchObject({ panel: 185, mountingMaterial: 0, laborHoursPerPanel: 0, laborHoursInverter: 0, laborHoursBattery: 0 });
+    const v2 = normalizeScenario({ costs: { panel: 85, mountingMaterial: 50, mountingLabor: 48 }, catalog: { module: "kein-uuid" } });
+    expect(v2.costs).toMatchObject({ panel: 85, mountingMaterial: 50, laborHoursPerPanel: 0.8, laborHoursInverter: 0 });
+    expect("mountingLabor" in v2.costs).toBe(false);
+    expect(v2.catalog.module).toBeNull();
   });
 });
 
@@ -128,7 +140,7 @@ describe("Preis und Übernahme", () => {
     const s = defaultScenario();
     const mod = applyComponent(s, item({ specs: { wp: 450, tempCoeffPmaxPctPerK: -0.29, nmotC: 42, annualDegradationPct: 0.35 }, price: { value: 95, source: "shop", date: null } }));
     expect(mod.scenario.pv).toMatchObject({ panelWp: 450, tempCoeff: -0.29, noct: 42, degradation: 0.35 });
-    expect(mod.scenario.costs).toMatchObject({ panel: 95, mountingMaterial: 50, mountingLabor: 50 });
+    expect(mod.scenario.costs).toMatchObject({ panel: 95, mountingMaterial: 50, laborHoursPerPanel: 0.8 });
     expect(s.pv.panelWp).not.toBe(450); // Original bleibt unverändert
 
     const inv = applyComponent(s, item({ category: "inverter", specs: { acKw: 8, maxEfficiencyPct: 98.2 }, price: { value: 1890, source: "ref", date: null } }));
